@@ -24,24 +24,26 @@
 <ol>
 <li><a href="https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers" target="_blank" rel="noopener">CP210x 드라이버</a>를 설치해요(Downloads → Windows용 zip → 압축을 풀고 설치 파일 실행).</li>
 <li>ESP32를 <b>데이터용 USB 케이블</b>로 노트북에 꽂아요. 충전 전용 케이블은 전원만 들어가고 보드가 보이지 않아요.</li>
-<li>윈도우 <b>장치 관리자 → 포트(COM &amp; LPT)</b>에 <code>Silicon Labs CP210x USB to UART Bridge (COM3)</code>처럼 보이면 성공이에요. 괄호 안 COM 번호를 기억해 두세요.</li>
+<li>윈도우 <b>장치 관리자 → 포트(COM &amp; LPT)</b>에 <code>Silicon Labs CP210x USB to UART Bridge (COM4)</code>처럼 CP210x가 들어간 이름이 보이면 성공이에요. 괄호 안 COM 번호를 기억해 두세요.</li>
 </ol>
 <h3>3. 인터프리터를 MicroPython (ESP32)로 바꾸기</h3>
-<p>Thonny 창 <b>① 오른쪽 아래</b>의 인터프리터 이름(처음에는 <code>Local Python 3</code>)을 누르면 메뉴가 열려요. 보드가 꽂혀 있으면 이 메뉴에 <code>MicroPython (ESP32) · CP210x @ COM3</code>가 바로 보이니 그것을 고르면 끝이에요. 보이지 않으면 <b>② 인터프리터 환경설정…</b>을 눌러요.</p>
+<p>Thonny 창 <b>① 오른쪽 아래</b>의 인터프리터 이름(처음에는 <code>Local Python 3</code>)을 누르면 메뉴가 열려요. 보드가 꽂혀 있으면 이 메뉴에 <code>MicroPython (ESP32) • CP2102 USB to UART Bridge Controller @ COM4</code> 같은 항목이 바로 보이니 그것을 고르면 끝이에요. 보이지 않으면 <b>② 인터프리터 환경설정…</b>을 눌러요.</p>
 <figure style="max-width:680px"><img src="shots/thonny2_menu.png" alt="Thonny 오른쪽 아래 인터프리터 메뉴와 인터프리터 환경설정 항목" loading="lazy"><figcaption>이 화면은 보드를 꽂지 않은 상태예요. 꽂으면 메뉴에 ESP32 항목이 하나 더 생겨요.</figcaption></figure>
-<p>인터프리터 탭에서 <b>① MicroPython (ESP32)</b>를 고르고, <b>② 포트</b>에서 <code>Silicon Labs CP210x … (COM3)</code>를 골라요(목록에 없으면 <code>포트 검출 자동으로 시도하기</code> 그대로). <b>③ 확인</b>을 누르면 연결해요.</p>
+<p>인터프리터 탭에서 <b>① MicroPython (ESP32)</b>를 고르고, <b>② 포트</b>에서 <code>CP2102 USB to UART Bridge Controller (COM4)</code>처럼 CP210x가 들어간 포트를 골라요(목록에 없으면 <code>포트 검출 자동으로 시도하기</code> 그대로). <b>③ 확인</b>을 누르면 연결해요.</p>
 <figure style="max-width:680px"><img src="shots/thonny3_interpreter.png" alt="Thonny 옵션의 인터프리터 탭: MicroPython (ESP32) 선택, 포트 선택, 확인 버튼" loading="lazy"><figcaption>Thonny 버전에 따라 일부 문장이 영어로 보여요. 고를 곳은 같아요.</figcaption></figure>
 <h3>4. 연결 확인</h3>
-<ul>
-<li>아래 <b>쉘</b>에 <code>MicroPython v1.xx … ESP32</code>와 <code>&gt;&gt;&gt;</code>가 나오면 연결된 거예요.</li>
-<li><code>&gt;&gt;&gt;</code> 뒤에 <code>print(1 + 1)</code>을 치고 Enter를 눌러 <code>2</code>가 나오는지 봐요.</li>
-<li><code>import ESP32BLE</code>를 쳐서 오류가 없으면 E3~E5 준비도 끝이에요.</li>
-</ul>
+<p>연결되면 아래처럼 보여요(실제 특강 노트북 화면).</p>
+<figure style="max-width:900px"><img src="shots/thonny4_connected.png" alt="ESP32가 연결된 Thonny 화면: 오른쪽 아래 MicroPython (ESP32) CP2102 @ COM4, 쉘에 MicroPython 버전과 프롬프트, 왼쪽 아래 MicroPython 장치에 ESP32BLE.py" loading="lazy"><figcaption>보기 → 파일을 켜면 왼쪽에 이 컴퓨터(위)와 MicroPython 장치(아래)가 함께 보여요.</figcaption></figure>
+<ol>
+<li><b>오른쪽 아래</b>에 <code>MicroPython (ESP32) • CP2102 USB to UART Bridge Controller @ COM4</code>처럼 보이면 보드를 찾은 거예요. COM 번호는 노트북마다 달라요.</li>
+<li><b>쉘</b>에 <code>MicroPython v1.23.0 … with ESP32</code>와 <code>&gt;&gt;&gt;</code>가 나오면 연결 성공이에요. 뒤에 <code>print(1 + 1)</code>을 쳐서 <code>2</code>가 나오는지 봐요. 위쪽의 <code>load:0x…</code> 같은 줄은 보드가 다시 켜질 때 나오는 메시지라 신경 쓰지 않아도 돼요.</li>
+<li><b>MicroPython 장치</b>(보드 안)에 <code>ESP32BLE.py</code>가 있어야 E3~E5를 할 수 있어요. 쉘에 <code>import ESP32BLE</code>를 쳐서 오류가 없으면 준비 끝.</li>
+<li>보드에 없다면, <b>이 컴퓨터</b> 쪽의 <code>ESP32BLE.py</code>를 마우스 오른쪽 버튼으로 눌러 <b>/ 에 업로드</b>(Upload to /)를 골라요.</li>
+</ol>
 <h3>5. 코드 실행과 저장</h3>
 <ul>
-<li>편집 창에 코드를 붙여 넣고 초록 <b>실행(F5)</b>을 누르면 보드에서 바로 돌아가요. 멈출 때는 빨간 <b>STOP(Ctrl+F2)</b>.</li>
-<li>실행할 때 "어디에 저장할까요?"가 나오면 <b>이 컴퓨터</b>를 골라도 돼요. 보드를 USB에서 빼도 계속 돌게 하려면 <b>MicroPython 장치</b>에 <code>main.py</code>로 저장해요. 특강 실습은 저장하지 않고 실행만 해도 충분해요.</li>
-<li><b>보기 → 파일</b>을 켜면 위에는 내 컴퓨터, 아래에는 보드(MicroPython 장치)의 파일이 보여요. <code>ESP32BLE.py</code>가 아래쪽에 있어야 해요.</li>
+<li>이 컴퓨터 쪽에서 <code>E1_깜박이.py</code> 같은 파일을 두 번 눌러 열고 초록 <b>실행(F5)</b>을 누르면 보드에서 바로 돌아가요. 멈출 때는 빨간 <b>STOP(Ctrl+F2)</b>.</li>
+<li>보드를 USB에서 빼도 계속 돌게 하려면 <b>파일 → 다른 이름으로 저장 → MicroPython 장치</b>에 <code>main.py</code>로 저장해요. 특강 실습은 저장하지 않고 실행만 해도 충분해요.</li>
 </ul>
 <h3>막힐 때</h3>
 <table>
