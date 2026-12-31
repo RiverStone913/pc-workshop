@@ -1,0 +1,355 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" width="1100" height="780" role="img" aria-label="O6 블루투스 차단기 회로도" xmlns:c2pa="http://c2pa.org/manifest"><rect width="1100" height="780" fill="#FBFAF6"/><rect x="40" y="470" width="470" height="250" rx="14" fill="#E9822B" stroke="#B85E14" stroke-width="2"/>
+<rect x="18" y="540" width="52" height="58" rx="4" fill="#C9CDD1" stroke="#8D9399"/>
+<text x="44" y="616" font-size="11" font-weight="700" fill="#5A3410" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >USB</text>
+<rect x="26" y="640" width="40" height="40" rx="4" fill="#2B2B2B"/>
+<text x="46" y="696" font-size="11" font-weight="700" fill="#5A3410" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >전원</text>
+<text x="190" y="620" font-size="19" font-weight="700" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >오렌지 BLE 보드</text>
+<rect x="385" y="556" width="100" height="52" rx="4" fill="#1F4E79" stroke="#FFD34D" stroke-width="4"/>
+<text x="435" y="578" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >BLE 모듈</text>
+<text x="435" y="596" font-size="11" font-weight="400" fill="#CFE3F2" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >4·5번에 연결</text>
+<rect x="392" y="616" width="86" height="26" rx="13" fill="#F4F1EA" stroke="#5A3410"/>
+<rect x="452" y="619" width="22" height="20" rx="10" fill="#2E9E5B"/>
+<text x="414" y="634" font-size="11" font-weight="700" fill="#5A3410" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >ON</text>
+<text x="384" y="634" font-size="12" font-weight="700" fill="#5A3410" text-anchor="end" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >BLE 스위치</text>
+<rect x="60" y="476" width="436" height="22" rx="3" fill="#1E1E1E"/>
+<rect x="67" y="481" width="10" height="10" fill="#777"/>
+<text x="72" y="514" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 72 514)" dominant-baseline="middle" dx="-12">SCL</text>
+<rect x="89" y="481" width="10" height="10" fill="#777"/>
+<text x="94" y="514" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 94 514)" dominant-baseline="middle" dx="-12">SDA</text>
+<rect x="111" y="481" width="10" height="10" fill="#777"/>
+<text x="116" y="514" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 116 514)" dominant-baseline="middle" dx="-12">AREF</text>
+<rect x="133" y="481" width="10" height="10" fill="#777"/>
+<text x="138" y="514" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 138 514)" dominant-baseline="middle" dx="-12">GND</text>
+<rect x="155" y="481" width="10" height="10" fill="#777"/>
+<text x="160" y="514" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 160 514)" dominant-baseline="middle" dx="-12">13</text>
+<rect x="177" y="481" width="10" height="10" fill="#777"/>
+<text x="182" y="514" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 182 514)" dominant-baseline="middle" dx="-12">12</text>
+<rect x="199" y="481" width="10" height="10" fill="#777"/>
+<text x="204" y="514" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 204 514)" dominant-baseline="middle" dx="-12">~11</text>
+<rect x="221" y="481" width="10" height="10" fill="#FFD34D"/>
+<text x="226" y="514" font-size="10.5" font-weight="700" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 226 514)" dominant-baseline="middle" dx="-12">~10</text>
+<rect x="243" y="481" width="10" height="10" fill="#FFD34D"/>
+<text x="248" y="514" font-size="10.5" font-weight="700" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 248 514)" dominant-baseline="middle" dx="-12">~9</text>
+<rect x="265" y="481" width="10" height="10" fill="#777"/>
+<text x="270" y="514" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 270 514)" dominant-baseline="middle" dx="-12">8</text>
+<rect x="303" y="481" width="10" height="10" fill="#777"/>
+<text x="308" y="514" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 308 514)" dominant-baseline="middle" dx="-12">7</text>
+<rect x="325" y="481" width="10" height="10" fill="#FFD34D"/>
+<text x="330" y="514" font-size="10.5" font-weight="700" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 330 514)" dominant-baseline="middle" dx="-12">~6</text>
+<rect x="347" y="481" width="10" height="10" fill="#777"/>
+<text x="352" y="514" font-size="10.5" font-weight="400" fill="#5A3410" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 352 514)" dominant-baseline="middle" dx="-12">~5</text>
+<rect x="369" y="481" width="10" height="10" fill="#777"/>
+<text x="374" y="514" font-size="10.5" font-weight="400" fill="#5A3410" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 374 514)" dominant-baseline="middle" dx="-12">4</text>
+<rect x="391" y="481" width="10" height="10" fill="#777"/>
+<text x="396" y="514" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 396 514)" dominant-baseline="middle" dx="-12">~3</text>
+<rect x="413" y="481" width="10" height="10" fill="#777"/>
+<text x="418" y="514" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 418 514)" dominant-baseline="middle" dx="-12">2</text>
+<rect x="435" y="481" width="10" height="10" fill="#777"/>
+<text x="440" y="514" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 440 514)" dominant-baseline="middle" dx="-12">TX1</text>
+<rect x="457" y="481" width="10" height="10" fill="#777"/>
+<text x="462" y="514" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 462 514)" dominant-baseline="middle" dx="-12">RX0</text>
+<rect x="138" y="692" width="360" height="22" rx="3" fill="#1E1E1E"/>
+<rect x="145" y="699" width="10" height="10" fill="#777"/>
+<text x="150" y="680" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 150 680)" dominant-baseline="middle" dx="12">IOREF</text>
+<rect x="167" y="699" width="10" height="10" fill="#777"/>
+<text x="172" y="680" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 172 680)" dominant-baseline="middle" dx="12">RST</text>
+<rect x="189" y="699" width="10" height="10" fill="#777"/>
+<text x="194" y="680" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 194 680)" dominant-baseline="middle" dx="12">3.3V</text>
+<rect x="211" y="699" width="10" height="10" fill="#FFD34D"/>
+<text x="216" y="680" font-size="10.5" font-weight="700" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 216 680)" dominant-baseline="middle" dx="12">5V</text>
+<rect x="233" y="699" width="10" height="10" fill="#FFD34D"/>
+<text x="238" y="680" font-size="10.5" font-weight="700" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 238 680)" dominant-baseline="middle" dx="12">GND</text>
+<rect x="255" y="699" width="10" height="10" fill="#FFD34D"/>
+<text x="260" y="680" font-size="10.5" font-weight="700" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 260 680)" dominant-baseline="middle" dx="12">GND</text>
+<rect x="277" y="699" width="10" height="10" fill="#777"/>
+<text x="282" y="680" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 282 680)" dominant-baseline="middle" dx="12">VIN</text>
+<rect x="315" y="699" width="10" height="10" fill="#777"/>
+<text x="320" y="680" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 320 680)" dominant-baseline="middle" dx="12">A0</text>
+<rect x="337" y="699" width="10" height="10" fill="#777"/>
+<text x="342" y="680" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 342 680)" dominant-baseline="middle" dx="12">A1</text>
+<rect x="359" y="699" width="10" height="10" fill="#777"/>
+<text x="364" y="680" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 364 680)" dominant-baseline="middle" dx="12">A2</text>
+<rect x="381" y="699" width="10" height="10" fill="#777"/>
+<text x="386" y="680" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 386 680)" dominant-baseline="middle" dx="12">A3</text>
+<rect x="403" y="699" width="10" height="10" fill="#777"/>
+<text x="408" y="680" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 408 680)" dominant-baseline="middle" dx="12">A4</text>
+<rect x="425" y="699" width="10" height="10" fill="#777"/>
+<text x="430" y="680" font-size="10.5" font-weight="400" fill="#FFF7EE" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" transform="rotate(-90 430 680)" dominant-baseline="middle" dx="12">A5</text>
+<circle cx="374" cy="486" r="13" fill="none" stroke="#D7263D" stroke-width="3"/>
+<circle cx="352" cy="486" r="13" fill="none" stroke="#D7263D" stroke-width="3"/><rect x="570" y="24" width="500" height="330" rx="10" fill="#F4F4F0" stroke="#C9C9C0" stroke-width="2"/>
+<line x1="584" y1="47" x2="1056" y2="47" stroke="#D7263D" stroke-width="2"/>
+<line x1="584" y1="87" x2="1056" y2="87" stroke="#2B74A8" stroke-width="2"/>
+<text x="580" y="61" font-size="14" font-weight="700" fill="#D7263D" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >+</text>
+<text x="580" y="83" font-size="14" font-weight="700" fill="#2B74A8" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >−</text>
+<rect x="601" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="601" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="601" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="601" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="601" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="601" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="601" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="601" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="601" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="601" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="601" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="601" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="604" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >1</text>
+<rect x="624" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="624" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="624" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="624" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="624" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="624" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="624" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="624" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="624" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="624" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="624" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="624" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="627" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >2</text>
+<rect x="647" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="647" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="647" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="647" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="647" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="647" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="647" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="647" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="647" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="647" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="647" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="647" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="650" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >3</text>
+<rect x="670" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="670" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="670" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="670" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="670" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="670" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="670" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="670" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="670" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="670" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="670" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="670" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="673" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >4</text>
+<rect x="693" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="693" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="693" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="693" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="693" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="693" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="693" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="693" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="693" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="693" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="693" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="693" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="696" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >5</text>
+<rect x="716" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="716" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="716" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="716" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="716" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="716" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="716" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="716" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="716" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="716" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="716" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="716" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="719" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >6</text>
+<rect x="739" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="739" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="739" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="739" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="739" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="739" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="739" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="739" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="739" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="739" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="739" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="739" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="742" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >7</text>
+<rect x="762" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="762" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="762" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="762" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="762" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="762" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="762" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="762" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="762" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="762" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="762" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="762" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="765" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >8</text>
+<rect x="785" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="785" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="785" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="785" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="785" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="785" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="785" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="785" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="785" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="785" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="785" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="785" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="788" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >9</text>
+<rect x="808" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="808" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="808" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="808" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="808" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="808" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="808" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="808" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="808" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="808" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="808" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="808" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="811" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >10</text>
+<rect x="831" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="831" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="831" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="831" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="831" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="831" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="831" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="831" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="831" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="831" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="831" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="831" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="834" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >11</text>
+<rect x="854" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="854" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="854" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="854" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="854" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="854" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="854" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="854" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="854" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="854" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="854" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="854" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="857" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >12</text>
+<rect x="877" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="877" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="877" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="877" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="877" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="877" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="877" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="877" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="877" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="877" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="877" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="877" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="880" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >13</text>
+<rect x="900" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="900" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="900" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="900" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="900" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="900" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="900" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="900" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="900" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="900" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="900" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="900" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="903" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >14</text>
+<rect x="923" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="923" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="923" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="923" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="923" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="923" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="923" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="923" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="923" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="923" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="923" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="923" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="926" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >15</text>
+<rect x="946" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="946" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="946" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="946" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="946" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="946" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="946" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="946" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="946" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="946" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="946" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="946" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="949" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >16</text>
+<rect x="969" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="969" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="969" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="969" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="969" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="969" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="969" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="969" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="969" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="969" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="969" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="969" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="972" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >17</text>
+<rect x="992" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="992" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="992" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="992" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="992" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="992" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="992" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="992" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="992" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="992" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="992" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="992" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="995" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >18</text>
+<rect x="1015" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="1015" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="1015" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1015" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1015" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1015" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1015" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1015" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1015" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1015" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1015" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1015" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="1018" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >19</text>
+<rect x="1038" y="53" width="6" height="6" fill="#9A9A92"/>
+<rect x="1038" y="75" width="6" height="6" fill="#9A9A92"/>
+<rect x="1038" y="129" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1038" y="147" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1038" y="165" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1038" y="183" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1038" y="201" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1038" y="257" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1038" y="275" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1038" y="293" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1038" y="311" width="6" height="6" fill="#B3B3AA"/>
+<rect x="1038" y="329" width="6" height="6" fill="#B3B3AA"/>
+<text x="1041" y="120" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >20</text>
+<text x="582" y="136" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >a</text>
+<text x="582" y="154" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >b</text>
+<text x="582" y="172" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >c</text>
+<text x="582" y="190" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >d</text>
+<text x="582" y="208" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >e</text>
+<text x="582" y="264" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >f</text>
+<text x="582" y="282" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >g</text>
+<text x="582" y="300" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >h</text>
+<text x="582" y="318" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >i</text>
+<text x="582" y="336" font-size="10" font-weight="400" fill="#8A8A80" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >j</text>
+<rect x="586" y="216" width="468" height="32" fill="#E4E4DC"/>
+<text x="1050" y="344" font-size="12" font-weight="700" fill="#8A8A80" text-anchor="end" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >브레드보드</text><polyline points="248,486 248,372 604,372 604,132" fill="none" stroke="#00000022" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline points="248,486 248,372 604,372 604,132" fill="none" stroke="#F28C28" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="248" cy="486" r="4.5" fill="#F28C28" stroke="#00000055"/><circle cx="604" cy="132" r="4.5" fill="#F28C28" stroke="#00000055"/><line x1="604" y1="168" x2="673" y2="168" stroke="#777" stroke-width="2.5"/><rect x="620.5" y="161.0" width="36" height="14" rx="6" fill="#E9D4A7" stroke="#A88A55"/><rect x="626.5" y="161.0" width="3" height="14" fill="#F28C28"/><rect x="634.5" y="161.0" width="3" height="14" fill="#F28C28"/><rect x="642.5" y="161.0" width="3" height="14" fill="#7B4A12"/><text x="638.5" y="157.0" font-size="11" font-weight="700" fill="#5A3410" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >330Ω</text><line x1="673" y1="204" x2="673" y2="234.0" stroke="#777" stroke-width="2.5"/><line x1="696" y1="204" x2="696" y2="234.0" stroke="#777" stroke-width="2.5"/><path d="M672.5,238.0 a12,12 0 0 1 24,0 v10 h-24 z" fill="#E8404F" stroke="#00000055"/><text x="668" y="221" font-size="13" font-weight="700" fill="#B3261E" text-anchor="end" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >+</text><rect x="650.5" y="252.0" width="68" height="18" rx="4" fill="#FBFAF6" opacity="0.9"/><text x="684.5" y="266.0" font-size="12" font-weight="700" fill="#333" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >빨강 LED</text><polyline points="696,150 696,78" fill="none" stroke="#00000022" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline points="696,150 696,78" fill="none" stroke="#2B2B2B" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="696" cy="150" r="4.5" fill="#2B2B2B" stroke="#00000055"/><circle cx="696" cy="78" r="4.5" fill="#2B2B2B" stroke="#00000055"/><polyline points="226,486 226,386 765,386 765,132" fill="none" stroke="#00000022" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline points="226,486 226,386 765,386 765,132" fill="none" stroke="#2E9E5B" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="226" cy="486" r="4.5" fill="#2E9E5B" stroke="#00000055"/><circle cx="765" cy="132" r="4.5" fill="#2E9E5B" stroke="#00000055"/><line x1="765" y1="168" x2="834" y2="168" stroke="#777" stroke-width="2.5"/><rect x="781.5" y="161.0" width="36" height="14" rx="6" fill="#E9D4A7" stroke="#A88A55"/><rect x="787.5" y="161.0" width="3" height="14" fill="#F28C28"/><rect x="795.5" y="161.0" width="3" height="14" fill="#F28C28"/><rect x="803.5" y="161.0" width="3" height="14" fill="#7B4A12"/><text x="799.5" y="157.0" font-size="11" font-weight="700" fill="#5A3410" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >330Ω</text><line x1="834" y1="204" x2="834" y2="234.0" stroke="#777" stroke-width="2.5"/><line x1="857" y1="204" x2="857" y2="234.0" stroke="#777" stroke-width="2.5"/><path d="M833.5,238.0 a12,12 0 0 1 24,0 v10 h-24 z" fill="#38B26A" stroke="#00000055"/><text x="829" y="221" font-size="13" font-weight="700" fill="#B3261E" text-anchor="end" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >+</text><rect x="811.5" y="252.0" width="68" height="18" rx="4" fill="#FBFAF6" opacity="0.9"/><text x="845.5" y="266.0" font-size="12" font-weight="700" fill="#333" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >초록 LED</text><polyline points="857,150 857,78" fill="none" stroke="#00000022" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline points="857,150 857,78" fill="none" stroke="#2B2B2B" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="857" cy="150" r="4.5" fill="#2B2B2B" stroke="#00000055"/><circle cx="857" cy="78" r="4.5" fill="#2B2B2B" stroke="#00000055"/><polyline points="920,440 890,440 890,428 330,428 330,486" fill="none" stroke="#00000022" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline points="920,440 890,440 890,428 330,428 330,486" fill="none" stroke="#F28C28" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="920" cy="440" r="4.5" fill="#F28C28" stroke="#00000055"/><circle cx="330" cy="486" r="4.5" fill="#F28C28" stroke="#00000055"/><polyline points="960,400 960,380 995,380 995,56" fill="none" stroke="#00000022" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline points="960,400 960,380 995,380 995,56" fill="none" stroke="#D7263D" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="960" cy="400" r="4.5" fill="#D7263D" stroke="#00000055"/><circle cx="995" cy="56" r="4.5" fill="#D7263D" stroke="#00000055"/><polyline points="1000,400 1000,368 1041,368 1041,78" fill="none" stroke="#00000022" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline points="1000,400 1000,368 1041,368 1041,78" fill="none" stroke="#8B5A2B" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="1000" cy="400" r="4.5" fill="#8B5A2B" stroke="#00000055"/><circle cx="1041" cy="78" r="4.5" fill="#8B5A2B" stroke="#00000055"/><rect x="920" y="400" width="130" height="60" rx="6" fill="#2B74A8"/><circle cx="1018" cy="430" r="17" fill="#F7F5EF"/><rect x="980" y="425" width="42" height="10" rx="5" fill="#F7F5EF"/><text x="954" y="435" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >서보모터</text><polyline points="216,704 216,764 526,764 526,56 604,56" fill="none" stroke="#00000022" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline points="216,704 216,764 526,764 526,56 604,56" fill="none" stroke="#D7263D" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="216" cy="704" r="4.5" fill="#D7263D" stroke="#00000055"/><circle cx="604" cy="56" r="4.5" fill="#D7263D" stroke="#00000055"/><polyline points="238,704 238,750 540,750 540,78 604,78" fill="none" stroke="#00000022" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline points="238,704 238,750 540,750 540,78 604,78" fill="none" stroke="#2B2B2B" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="238" cy="704" r="4.5" fill="#2B2B2B" stroke="#00000055"/><circle cx="604" cy="78" r="4.5" fill="#2B2B2B" stroke="#00000055"/><line x1="40" y1="40" x2="72" y2="40" stroke="#F28C28" stroke-width="6" stroke-linecap="round"/><text x="84" y="46" font-size="16" font-weight="500" fill="#1E2A30" text-anchor="start" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >서보 주황(신호) → D6</text><line x1="40" y1="68" x2="72" y2="68" stroke="#D7263D" stroke-width="6" stroke-linecap="round"/><text x="84" y="74" font-size="16" font-weight="500" fill="#1E2A30" text-anchor="start" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >서보 빨강 → + 줄 → 5V</text><line x1="40" y1="96" x2="72" y2="96" stroke="#8B5A2B" stroke-width="6" stroke-linecap="round"/><text x="84" y="102" font-size="16" font-weight="500" fill="#1E2A30" text-anchor="start" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >서보 갈색 → − 줄 → GND</text><line x1="40" y1="124" x2="72" y2="124" stroke="#2E9E5B" stroke-width="6" stroke-linecap="round"/><text x="84" y="130" font-size="16" font-weight="500" fill="#1E2A30" text-anchor="start" font-family="'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif" >D9·D10 LED는 O1 회로 그대로</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozYzljNWMwMS1kMmFmLTQ0YTgtOTMyNy1jNzRjMzYwMjNiZjEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBIaLb9zyf1dIFk1WWyrXC0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplMDIwYTgyOC1iY2EwLTQ0NjItODk0ZC1hNDY3M2U4MTdlMThscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo0lXZ9B17+WUKuwpjsBs+zwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggF6TsV6WH8jbJUawDNDAQfTRhrDCuxFmh8PH5PJHSxqOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCZXtBPeh4U8IOG0nEItOasAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDFUk9YyTSfc5cB+t3pyC97D7Wb0lkZS1UHpAzJkv+T9ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZ1CZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjNjOWM1YzAxLWQyYWYtNDRhOC05MzI3LWM3NGMzNjAyM2JmMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQwOWMzOTczLTk0YzEtNDQzMC1hYmMwLWI1NmZmNmIzYTFjOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAXpOxXpYfyNslRrAM0MBB9NGGsMK7EWaHw8fk8kdLGo6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggV5WThnDOvqf+uZHb5UF3L1+5zIV6qcMajCvZz/j219KiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggmWZj0H+tBMRfEmzMUgYUiQ6xZsD6FfIuJ40LsY7thvB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDka9bnOlR9nkgz4zZuRywGwZD1PB+ZazcVNxsUB1i/eJCGQXXCLScDed8EkWejAM3aW+Asz1VkAHMlkPSfC2fQ=</c2pa:manifest></metadata></svg>

@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코드 · 오렌지보드·ESP32 피지컬 컴퓨팅 특강</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><div class="in"><b>피지컬 컴퓨팅 특강</b><a href="index.html" class="">처음</a><a href="circuits.html" class="">회로도</a><a href="code.html" class="on">코드</a><a href="hand.html" class="">손 인식 → 블루투스</a><a href="setup.html" class="">준비와 설치</a></div></header>
+<main><h1>실습 코드</h1>
+<p class="lead">빈칸판은 실습 때, 완성판은 실습이 끝난 뒤에 써요. 아두이노 파일은 같은 이름의 폴더에 들어 있어야 열려요(zip을 풀면 그대로 돼요).</p>
+<p><a class="btn o" href="files/code_blank.zip" download>빈칸판 내려받기 (zip)</a><a class="btn" href="files/code_full.zip" download>완성판 내려받기 (zip)</a></p>
+<div class="note b"><b>라이브러리 두 개</b>: <code>ESP32BLE.py</code>는 ESP32(MicroPython 장치)에 같은 이름으로 저장하고, <code>bluetooth.py</code>는 노트북 코드와 같은 폴더에 둬요.</div><h2>1부 오렌지 BLE 보드 (아두이노 IDE)</h2><details><summary>O1_신호등.ino</summary><h3>빈칸판</h3><pre><button class="copy">복사</button><code>// 실습 O1. 신호등 (소프트웨어와 생활 Ⅱ-02 신호등 차시)
+// 회로: 빨강 LED 9번, 초록 10번, 노랑 11번 — 각 LED에 330Ω 저항, 짧은 다리는 GND
+const int RED = 9;
+const int GREEN = 10;
+const int YELLOW = 11;
+
+void setup() {
+  pinMode(RED, OUTPUT);
+  pinMode(YELLOW, OUTPUT);
+  pinMode(GREEN, ______);
+}
+
+void loop() {
+  digitalWrite(GREEN, HIGH);   // 초록 5초
+  delay(____);
+  digitalWrite(GREEN, ___);
+
+  digitalWrite(YELLOW, HIGH);  // 노랑 2초
+  delay(2000);
+  digitalWrite(YELLOW, LOW);
+
+  digitalWrite(___, HIGH);   // 빨강 4초
+  delay(4000);
+  digitalWrite(RED, LOW);
+}
+</code></pre><details><summary>완성판 보기</summary><pre><button class="copy">복사</button><code>// 실습 O1. 신호등 (소프트웨어와 생활 Ⅱ-02 신호등 차시)
+// 회로: 빨강 LED 9번, 초록 10번, 노랑 11번 — 각 LED에 330Ω 저항, 짧은 다리는 GND
+const int RED = 9;
+const int GREEN = 10;
+const int YELLOW = 11;
+
+void setup() {
+  pinMode(RED, OUTPUT);
+  pinMode(YELLOW, OUTPUT);
+  pinMode(GREEN, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(GREEN, HIGH);   // 초록 5초
+  delay(5000);
+  digitalWrite(GREEN, LOW);
+
+  digitalWrite(YELLOW, HIGH);  // 노랑 2초
+  delay(2000);
+  digitalWrite(YELLOW, LOW);
+
+  digitalWrite(RED, HIGH);   // 빨강 4초
+  delay(4000);
+  digitalWrite(RED, LOW);
+}
+</code></pre></details></details><details><summary>O2_가로등.ino</summary><h3>빈칸판</h3><pre><button class="copy">복사</button><code>// 실습 O2. 어두워지면 켜지는 가로등 (사물인터넷과 자동화 5일차 2교시, &quot;왜 하필 1023?&quot;)
+// 회로(사물인터넷 수업과 같음): 5V → 10kΩ → (A0) → 조도 센서 → GND  → 어두울수록 값이 커요
+// 불빛: 3색 LED 모듈 R → D9, G → D10, B → D11, − → GND
+//       (모듈이 없으면 O1의 LED 세 개를 그대로 둬도 돼요. 같은 9·10·11번이라 코드가 같아요)
+const int CDS = A0;
+const int R = 9;
+const int G = 10;
+const int B = 11;
+const int THRESHOLD = 500;        // 기준값: 이보다 크면 &quot;어둡다&quot;. 시리얼 모니터로 잰 값을 보고 고쳐요
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(R, OUTPUT);
+  pinMode(G, OUTPUT);
+  pinMode(B, OUTPUT);
+}
+
+void loop() {
+  int value = __________(CDS);  // ① 입력: 0~1023, 어두울수록 큰 값
+  Serial.println(value);
+
+  if (value ___ THRESHOLD) {        // ② 처리: 기준보다 크면(어두우면)
+    digitalWrite(R, ____);        // ③ 출력: 켜기
+    digitalWrite(G, HIGH);
+    digitalWrite(B, HIGH);
+  } ____ {                        // 밝으면 끄기
+    digitalWrite(R, LOW);
+    digitalWrite(G, LOW);
+    digitalWrite(B, LOW);
+  }
+  delay(200);
+}
+</code></pre><details><summary>완성판 보기</summary><pre><button class="copy">복사</button><code>// 실습 O2. 어두워지면 켜지는 가로등 (사물인터넷과 자동화 5일차 2교시, &quot;왜 하필 1023?&quot;)
+// 회로(사물인터넷 수업과 같음): 5V → 10kΩ → (A0) → 조도 센서 → GND  → 어두울수록 값이 커요
+// 불빛: 3색 LED 모듈 R → D9, G → D10, B → D11, − → GND
+//       (모듈이 없으면 O1의 LED 세 개를 그대로 둬도 돼요. 같은 9·10·11번이라 코드가 같아요)
+const int CDS = A0;
+const int R = 9;
+const int G = 10;
+const int B = 11;
+const int THRESHOLD = 500;        // 기준값: 이보다 크면 &quot;어둡다&quot;. 시리얼 모니터로 잰 값을 보고 고쳐요
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(R, OUTPUT);
+  pinMode(G, OUTPUT);
+  pinMode(B, OUTPUT);
+}
+
+void loop() {
+  int value = analogRead(CDS);  // ① 입력: 0~1023, 어두울수록 큰 값
+  Serial.println(value);
+
+  if (value &gt; THRESHOLD) {        // ② 처리: 기준보다 크면(어두우면)
+    digitalWrite(R, HIGH);        // ③ 출력: 켜기
+    digitalWrite(G, HIGH);
+    digitalWrite(B, HIGH);
+  } else {                        // 밝으면 끄기
+    digitalWrite(R, LOW);
+    digitalWrite(G, LOW);
+    digitalWrite(B, LOW);
+  }
+  delay(200);
+}
+</code></pre></details></details><details><summary>O3_BLE_다리놓기.ino</summary><h3>빈칸판</h3><pre><button class="copy">복사</button><code>// 실습 O3. BLE 모듈에 내 이름 붙이기 (사물인터넷과 자동화 10일차 2교시)
+// 준비: 4번·5번 핀에는 아무것도 꽂지 않아요. 보드의 BLE 스위치를 ON.
+// 시리얼 모니터: 9600, &quot;line ending 없음&quot; → AT+NAMEOR07 → AT+RESET → AT?NAME
+#include &lt;SoftwareSerial.h&gt;      // 다른 핀으로 시리얼을 하나 더 만드는 라이브러리
+
+SoftwareSerial BTSerial(___, ___);   // BLE 모듈은 보드 안에서 4번, 5번에 이어져 있어요
+
+void setup() {
+  Serial.begin(9600);            // PC와
+  BTSerial.begin(9600);          // BLE 모듈과
+}
+
+void loop() {
+  if (BTSerial.available()) {        // BLE 모듈이 한 말 → PC 화면
+    Serial.write(BTSerial.____());
+  }
+  if (Serial.available()) {          // PC에서 친 글자 → BLE 모듈
+    BTSerial.write(Serial.read());
+  }
+}
+</code></pre><details><summary>완성판 보기</summary><pre><button class="copy">복사</button><code>// 실습 O3. BLE 모듈에 내 이름 붙이기 (사물인터넷과 자동화 10일차 2교시)
+// 준비: 4번·5번 핀에는 아무것도 꽂지 않아요. 보드의 BLE 스위치를 ON.
+// 시리얼 모니터: 9600, &quot;line ending 없음&quot; → AT+NAMEOR07 → AT+RESET → AT?NAME
+#include &lt;SoftwareSerial.h&gt;      // 다른 핀으로 시리얼을 하나 더 만드는 라이브러리
+
+SoftwareSerial BTSerial(4, 5);   // BLE 모듈은 보드 안에서 4번, 5번에 이어져 있어요
+
+void setup() {
+  Serial.begin(9600);            // PC와
+  BTSerial.begin(9600);          // BLE 모듈과
+}
+
+void loop() {
+  if (BTSerial.available()) {        // BLE 모듈이 한 말 → PC 화면
+    Serial.write(BTSerial.read());
+  }
+  if (Serial.available()) {          // PC에서 친 글자 → BLE 모듈
+    BTSerial.write(Serial.read());
+  }
+}
+</code></pre></details></details><details><summary>O4_BLE_리모컨.ino</summary><h3>빈칸판</h3><pre><button class="copy">복사</button><code>// 실습 O4. 스마트폰·PC 웹 리모컨으로 LED와 부저 켜기 (사물인터넷과 자동화 10일차 2·3교시)
+// 리모컨: https://riverstone913.github.io/iot-site/remote/  (앱 설치 없이 크롬·엣지에서)
+// 회로: 부저 + → D8, − → GND. LED는 보드의 13번 LED
+#include &lt;SoftwareSerial.h&gt;
+
+SoftwareSerial BTSerial(4, 5);
+const int LED = 13;
+const int BUZZER = 8;
+
+void setup() {
+  Serial.begin(9600);
+  BTSerial.begin(9600);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  if (BTSerial._________()) {
+    char data = BTSerial.____();   // 글자 하나 읽기
+    Serial.println(data);          // 무엇이 왔는지 PC에서 확인
+
+    if (data == &#x27;___&#x27;) {             // &quot;켜기&quot; 버튼
+      digitalWrite(LED, HIGH);
+    } else if (data == &#x27;0&#x27;) {      // &quot;끄기&quot; 버튼
+      digitalWrite(LED, LOW);
+    } else if (data == &#x27;P&#x27;) {      // &quot;소리&quot; 버튼
+      tone(BUZZER, 880, ___);
+    }
+  }
+}
+</code></pre><details><summary>완성판 보기</summary><pre><button class="copy">복사</button><code>// 실습 O4. 스마트폰·PC 웹 리모컨으로 LED와 부저 켜기 (사물인터넷과 자동화 10일차 2·3교시)
+// 리모컨: https://riverstone913.github.io/iot-site/remote/  (앱 설치 없이 크롬·엣지에서)
+// 회로: 부저 + → D8, − → GND. LED는 보드의 13번 LED
+#include &lt;SoftwareSerial.h&gt;
+
+SoftwareSerial BTSerial(4, 5);
+const int LED = 13;
+const int BUZZER = 8;
+
+void setup() {
+  Serial.begin(9600);
+  BTSerial.begin(9600);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  if (BTSerial.available()) {
+    char data = BTSerial.read();   // 글자 하나 읽기
+    Serial.println(data);          // 무엇이 왔는지 PC에서 확인
+
+    if (data == &#x27;1&#x27;) {             // &quot;켜기&quot; 버튼
+      digitalWrite(LED, HIGH);
+    } else if (data == &#x27;0&#x27;) {      // &quot;끄기&quot; 버튼
+      digitalWrite(LED, LOW);
+    } else if (data == &#x27;P&#x27;) {      // &quot;소리&quot; 버튼
+      tone(BUZZER, 880, 200);
+    }
+  }
+}
+</code></pre></details></details><details><summary>O5_BLE_센서보내기.ino</summary><h3>빈칸판</h3><pre><button class="copy">복사</button><code>// 실습 O5. 조도 센서 값을 스마트폰으로 보내면서 명령도 받기 (사물인터넷과 자동화 10일차 2교시 실습 3)
+// 회로: O2의 조도 센서 회로 그대로(5V → 10kΩ → A0 → 조도 센서 → GND, 어두울수록 큰 값).
+// delay 대신 millis로 &quot;1초 지났나?&quot;만 확인해요
+#include &lt;SoftwareSerial.h&gt;
+
+SoftwareSerial BTSerial(4, 5);
+const int CDS = A0;
+const int LED = 13;
+unsigned long lastSend = 0;        // 마지막으로 보낸 시각
+
+void setup() {
+  Serial.begin(9600);
+  BTSerial.begin(9600);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  // 1) 스마트폰에서 온 명령
+  if (BTSerial.available()) {
+    char data = BTSerial.read();
+    if (data == &#x27;1&#x27;) digitalWrite(LED, HIGH);
+    if (data == &#x27;0&#x27;) digitalWrite(LED, LOW);
+  }
+
+  // 2) 1초마다 센서 값 보내기
+  if (______() - lastSend &gt;= ____) {
+    lastSend = millis();
+    int value = analogRead(CDS);
+    BTSerial.print(&quot;light=&quot;);
+    BTSerial._______(value);
+    Serial.println(value);
+  }
+}
+</code></pre><details><summary>완성판 보기</summary><pre><button class="copy">복사</button><code>// 실습 O5. 조도 센서 값을 스마트폰으로 보내면서 명령도 받기 (사물인터넷과 자동화 10일차 2교시 실습 3)
+// 회로: O2의 조도 센서 회로 그대로(5V → 10kΩ → A0 → 조도 센서 → GND, 어두울수록 큰 값).
+// delay 대신 millis로 &quot;1초 지났나?&quot;만 확인해요
+#include &lt;SoftwareSerial.h&gt;
+
+SoftwareSerial BTSerial(4, 5);
+const int CDS = A0;
+const int LED = 13;
+unsigned long lastSend = 0;        // 마지막으로 보낸 시각
+
+void setup() {
+  Serial.begin(9600);
+  BTSerial.begin(9600);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  // 1) 스마트폰에서 온 명령
+  if (BTSerial.available()) {
+    char data = BTSerial.read();
+    if (data == &#x27;1&#x27;) digitalWrite(LED, HIGH);
+    if (data == &#x27;0&#x27;) digitalWrite(LED, LOW);
+  }
+
+  // 2) 1초마다 센서 값 보내기
+  if (millis() - lastSend &gt;= 1000) {
+    lastSend = millis();
+    int value = analogRead(CDS);
+    BTSerial.print(&quot;light=&quot;);
+    BTSerial.println(value);
+    Serial.println(value);
+  }
+}
+</code></pre></details></details><details><summary>O6_BLE_차단기_도전.ino</summary><h3>빈칸판</h3><pre><button class="copy">복사</button><code>// 도전 O6. 블루투스 주차 차단기 (소프트웨어와 생활 Ⅱ-04 + 사물인터넷과 자동화 11일차)
+// 회로: 서보 신호선(주황) → 6번, 빨강 LED 9번, 초록 LED 10번. 4·5번은 비워 둬요
+// 리모컨 버튼: O = 열기, C = 닫기
+#include &lt;SoftwareSerial.h&gt;
+#include &lt;Servo.h&gt;
+
+SoftwareSerial BTSerial(4, 5);
+Servo bar;
+const int SERVO = 6;
+const int RED = 9;
+const int GREEN = 10;
+
+void closeBar() { bar.write(0);  digitalWrite(GREEN, LOW);  digitalWrite(RED, HIGH); }
+void openBar()  { bar.write(___); digitalWrite(RED, LOW);    digitalWrite(GREEN, HIGH); }
+
+void setup() {
+  Serial.begin(9600);
+  BTSerial.begin(9600);
+  bar.______(SERVO);
+  pinMode(RED, OUTPUT);
+  pinMode(GREEN, OUTPUT);
+  closeBar();                       // 처음에는 닫아 둬요
+}
+
+void loop() {
+  if (BTSerial.available()) {
+    char data = BTSerial.read();
+    if (data == &#x27;O&#x27;) { openBar();  BTSerial.println(&quot;OPEN&quot;); }
+    if (data == &#x27;___&#x27;) { closeBar(); BTSerial.println(&quot;CLOSE&quot;); }
+  }
+}
+</code></pre><details><summary>완성판 보기</summary><pre><button class="copy">복사</button><code>// 도전 O6. 블루투스 주차 차단기 (소프트웨어와 생활 Ⅱ-04 + 사물인터넷과 자동화 11일차)
+// 회로: 서보 신호선(주황) → 6번, 빨강 LED 9번, 초록 LED 10번. 4·5번은 비워 둬요
+// 리모컨 버튼: O = 열기, C = 닫기
+#include &lt;SoftwareSerial.h&gt;
+#include &lt;Servo.h&gt;
+
+SoftwareSerial BTSerial(4, 5);
+Servo bar;
+const int SERVO = 6;
+const int RED = 9;
+const int GREEN = 10;
+
+void closeBar() { bar.write(0);  digitalWrite(GREEN, LOW);  digitalWrite(RED, HIGH); }
+void openBar()  { bar.write(90); digitalWrite(RED, LOW);    digitalWrite(GREEN, HIGH); }
+
+void setup() {
+  Serial.begin(9600);
+  BTSerial.begin(9600);
+  bar.attach(SERVO);
+  pinMode(RED, OUTPUT);
+  pinMode(GREEN, OUTPUT);
+  closeBar();                       // 처음에는 닫아 둬요
+}
+
+void loop() {
+  if (BTSerial.available()) {
+    char data = BTSerial.read();
+    if (data == &#x27;O&#x27;) { openBar();  BTSerial.println(&quot;OPEN&quot;); }
+    if (data == &#x27;C&#x27;) { closeBar(); BTSerial.println(&quot;CLOSE&quot;); }
+  }
+}
+</code></pre></details></details><h2>2부 ESP32 (Thonny, MicroPython)</h2><details><summary>E1_깜박이.py</summary><h3>빈칸판</h3><pre><button class="copy">복사</button><code># 실습 E1. 보드의 불 깜박이기 (인공지능과 피지컬 컴퓨팅 Ⅱ-1-① 2차시)
+# Thonny 오른쪽 아래에서 인터프리터를 MicroPython (ESP32)로 고른 뒤 실행(F5)
+from machine import Pin
+from time import sleep
+
+led = Pin(2, Pin.___)          # 2번 핀: 보드에 붙어 있는 LED
+
+while True:
+    led.___()
+    sleep(0.5)
+    led.___()
+    sleep(0.5)
+</code></pre><details><summary>완성판 보기</summary><pre><button class="copy">복사</button><code># 실습 E1. 보드의 불 깜박이기 (인공지능과 피지컬 컴퓨팅 Ⅱ-1-① 2차시)
+# Thonny 오른쪽 아래에서 인터프리터를 MicroPython (ESP32)로 고른 뒤 실행(F5)
+from machine import Pin
+from time import sleep
+
+led = Pin(2, Pin.OUT)          # 2번 핀: 보드에 붙어 있는 LED
+
+while True:
+    led.on()
+    sleep(0.5)
+    led.off()
+    sleep(0.5)
+</code></pre></details></details><details><summary>E2_LED링.py</summary><h3>빈칸판</h3><pre><button class="copy">복사</button><code># 실습 E2. LED 링: 값을 불빛 개수로 (인공지능과 피지컬 컴퓨팅 Ⅱ-1-⑤)
+# 회로: LED 링 DIN → 14번, VCC → 5V(또는 3.3V), GND → GND
+from machine import Pin
+from neopixel import NeoPixel
+from time import sleep
+
+NUM = 12                              # 내 링의 LED 개수
+np = ________(Pin(14), NUM)
+
+def show_count(n, color):             # 앞에서부터 n개만 켠다
+    for i in range(NUM):
+        if i ___ n:
+            np[i] = color
+        else:
+            np[i] = (0, 0, 0)
+    np._____()                        # 여기서 비로소 불이 바뀐다
+
+while True:
+    for n in range(NUM + 1):
+        show_count(n, (0, 40, 40))
+        print(n)
+        sleep(0.2)
+</code></pre><details><summary>완성판 보기</summary><pre><button class="copy">복사</button><code># 실습 E2. LED 링: 값을 불빛 개수로 (인공지능과 피지컬 컴퓨팅 Ⅱ-1-⑤)
+# 회로: LED 링 DIN → 14번, VCC → 5V(또는 3.3V), GND → GND
+from machine import Pin
+from neopixel import NeoPixel
+from time import sleep
+
+NUM = 12                              # 내 링의 LED 개수
+np = NeoPixel(Pin(14), NUM)
+
+def show_count(n, color):             # 앞에서부터 n개만 켠다
+    for i in range(NUM):
+        if i &lt; n:
+            np[i] = color
+        else:
+            np[i] = (0, 0, 0)
+    np.write()                        # 여기서 비로소 불이 바뀐다
+
+while True:
+    for n in range(NUM + 1):
+        show_count(n, (0, 40, 40))
+        print(n)
+        sleep(0.2)
+</code></pre></details></details><details><summary>E3_BLE_색바꾸기.py</summary><h3>빈칸판</h3><pre><button class="copy">복사</button><code># 실습 E3. 블루투스로 글자를 받아 색 바꾸기 (인공지능과 피지컬 컴퓨팅 Ⅲ-1-③ 1차시)
+# 먼저 ESP32BLE.py를 보드(MicroPython 장치)에 저장해요. 이름은 ES + 내 번호 두 자리
+# 보내는 쪽: 웹 리모컨(버튼 글자 r, g, b, 0) 또는 노트북 B1_글자보내기.py
+import ESP32BLE
+from machine import Pin
+from neopixel import NeoPixel
+from time import sleep
+
+NUM = 12
+np = NeoPixel(Pin(14), NUM)
+ble = ESP32BLE.____(&quot;ES07&quot;)          # ← 내 번호로 고쳐요
+
+COLORS = {&#x27;r&#x27;: (40, 0, 0), &#x27;g&#x27;: (0, 40, 0), &#x27;b&#x27;: (0, 0, 40), &#x27;0&#x27;: (0, 0, 0)}
+
+def fill(color):
+    for i in range(NUM):
+        np[i] = color
+    np.write()
+
+fill((0, 0, 0))
+
+while True:
+    data = ble.____()                 # 받은 글자. 없으면 None
+    if data:
+        print(&#x27;받음:&#x27;, data)
+        if data ___ COLORS:            # 약속한 글자일 때만
+            fill(COLORS[data])
+            ble.send(&#x27;OK &#x27; + data)
+    sleep(0.01)
+</code></pre><details><summary>완성판 보기</summary><pre><button class="copy">복사</button><code># 실습 E3. 블루투스로 글자를 받아 색 바꾸기 (인공지능과 피지컬 컴퓨팅 Ⅲ-1-③ 1차시)
+# 먼저 ESP32BLE.py를 보드(MicroPython 장치)에 저장해요. 이름은 ES + 내 번호 두 자리
+# 보내는 쪽: 웹 리모컨(버튼 글자 r, g, b, 0) 또는 노트북 B1_글자보내기.py
+import ESP32BLE
+from machine import Pin
+from neopixel import NeoPixel
+from time import sleep
+
+NUM = 12
+np = NeoPixel(Pin(14), NUM)
+ble = ESP32BLE.init(&quot;ES07&quot;)          # ← 내 번호로 고쳐요
+
+COLORS = {&#x27;r&#x27;: (40, 0, 0), &#x27;g&#x27;: (0, 40, 0), &#x27;b&#x27;: (0, 0, 40), &#x27;0&#x27;: (0, 0, 0)}
+
+def fill(color):
+    for i in range(NUM):
+        np[i] = color
+    np.write()
+
+fill((0, 0, 0))
+
+while True:
+    data = ble.read()                 # 받은 글자. 없으면 None
+    if data:
+        print(&#x27;받음:&#x27;, data)
+        if data in COLORS:            # 약속한 글자일 때만
+            fill(COLORS[data])
+            ble.send(&#x27;OK &#x27; + data)
+    sleep(0.01)
+</code></pre></details></details><details><summary>E4_BLE_손가락받기.py</summary><h3>빈칸판</h3><pre><button class="copy">복사</button><code># 실습 E4. 노트북이 센 손가락 → 블루투스 → LED 링 (인공지능과 피지컬 컴퓨팅 Ⅲ-1-② 2차시를 블루투스로)
+# 받는 글자: 켤 LED 개수 (&#x27;0&#x27; ~ &#x27;12&#x27;). 노트북 B2_손가락개수.py 또는 웹 페이지(방법 A)가 보내요
+import ESP32BLE
+from machine import Pin
+from neopixel import NeoPixel
+from time import sleep
+
+NUM = 12
+np = NeoPixel(Pin(14), NUM)
+ble = ESP32BLE.init(&quot;ES07&quot;)           # ← 내 번호로 고쳐요
+
+def show_count(n, color):
+    for i in range(NUM):
+        np[i] = color if i &lt; n else (0, 0, 0)
+    np.write()
+
+show_count(0, (0, 0, 0))
+
+while True:
+    data = ble.read()
+    if data:
+        print(&#x27;받음:&#x27;, data)
+        try:
+            n = ___(data)                    # 글자 &#x27;6&#x27; → 숫자 6. 숫자가 아니면 오류
+            show_count(n, (0, 40, 40))
+        ______ __________:
+            print(&#x27;숫자가 아님:&#x27;, data)       # 오류가 나도 멈추지 않는다
+    sleep(0.01)
+</code></pre><details><summary>완성판 보기</summary><pre><button class="copy">복사</button><code># 실습 E4. 노트북이 센 손가락 → 블루투스 → LED 링 (인공지능과 피지컬 컴퓨팅 Ⅲ-1-② 2차시를 블루투스로)
+# 받는 글자: 켤 LED 개수 (&#x27;0&#x27; ~ &#x27;12&#x27;). 노트북 B2_손가락개수.py 또는 웹 페이지(방법 A)가 보내요
+import ESP32BLE
+from machine import Pin
+from neopixel import NeoPixel
+from time import sleep
+
+NUM = 12
+np = NeoPixel(Pin(14), NUM)
+ble = ESP32BLE.init(&quot;ES07&quot;)           # ← 내 번호로 고쳐요
+
+def show_count(n, color):
+    for i in range(NUM):
+        np[i] = color if i &lt; n else (0, 0, 0)
+    np.write()
+
+show_count(0, (0, 0, 0))
+
+while True:
+    data = ble.read()
+    if data:
+        print(&#x27;받음:&#x27;, data)
+        try:
+            n = int(data)                    # 글자 &#x27;6&#x27; → 숫자 6. 숫자가 아니면 오류
+            show_count(n, (0, 40, 40))
+        except ValueError:
+            print(&#x27;숫자가 아님:&#x27;, data)       # 오류가 나도 멈추지 않는다
+    sleep(0.01)
+</code></pre></details></details><details><summary>E5_BLE_손끝좌표_시연.py</summary><pre><button class="copy">복사</button><code># 시연 E5. 손끝 좌표 &#x27;POS,가로,세로&#x27; 받기 (인공지능과 피지컬 컴퓨팅 Ⅲ-1-③ 2차시, LCD 없이 LED 링만)
+# 가로 위치 → 켤 개수, 세로 위치 → 밝기(위로 갈수록 밝게)
+import ESP32BLE
+from machine import Pin
+from neopixel import NeoPixel
+from time import sleep
+
+NUM = 12
+np = NeoPixel(Pin(14), NUM)
+ble = ESP32BLE.init(&quot;ES07&quot;)           # ← 내 번호로 고쳐요
+
+def show_count(n, color):
+    for i in range(NUM):
+        np[i] = color if i &lt; n else (0, 0, 0)
+    np.write()
+
+while True:
+    data = ble.read()
+    if data:
+        try:
+            parts = data.split(&#x27;,&#x27;)                      # &#x27;POS,62,40&#x27; → [&#x27;POS&#x27;, &#x27;62&#x27;, &#x27;40&#x27;]
+            if len(parts) == 3 and parts[0] == &#x27;POS&#x27;:    # 약속한 형식일 때만
+                px = int(parts[1])
+                py = int(parts[2])
+                n = px * NUM // 100
+                v = (100 - py) * 60 // 100
+                show_count(n, (0, v, v))
+        except Exception as e:
+            print(&#x27;처리 못 함:&#x27;, data, e)
+    sleep(0.01)
+</code></pre></details><details><summary>ESP32BLE.py</summary><pre><button class="copy">복사</button><code># ESP32BLE.py — 특강용 BLE 라이브러리 (보드에 같은 이름으로 저장)
+# 노르딕 UART 방식(6E400001…)이라 사물인터넷 수업의 &quot;웹 리모컨&quot;, nRF Toolbox, 노트북(bleak), 특강 웹 페이지가 모두 그대로 연결돼요.
+#   ble = ESP32BLE.init(&quot;ES07&quot;)   # 이 이름으로 자기를 알린다
+#   data = ble.read()             # 받은 글자(한 번 보낸 덩어리). 없으면 None
+#   ble.send(&quot;OK&quot;)                # 연결된 쪽으로 글자 보내기
+#   ble.connected()               # 연결되어 있으면 True
+import bluetooth
+from micropython import const
+
+_IRQ_CENTRAL_CONNECT = const(1)
+_IRQ_CENTRAL_DISCONNECT = const(2)
+_IRQ_GATTS_WRITE = const(3)
+_F_READ = const(0x0002)
+_F_WRITE_NR = const(0x0004)
+_F_WRITE = const(0x0008)
+_F_NOTIFY = const(0x0010)
+
+_SVC = bluetooth.UUID(&quot;6E400001-B5A3-F393-E0A9-E50E24DCCA9E&quot;)
+_TX = (bluetooth.UUID(&quot;6E400003-B5A3-F393-E0A9-E50E24DCCA9E&quot;), _F_READ | _F_NOTIFY)   # 보드 → 상대
+_RX = (bluetooth.UUID(&quot;6E400002-B5A3-F393-E0A9-E50E24DCCA9E&quot;), _F_WRITE | _F_WRITE_NR) # 상대 → 보드
+
+
+class _BLEUART:
+    def __init__(self, name):
+        self._ble = bluetooth.BLE()
+        self._ble.active(True)
+        self._ble.irq(self._irq)
+        ((self._tx, self._rx),) = self._ble.gatts_register_services(((_SVC, (_TX, _RX)),))
+        self._ble.gatts_set_buffer(self._rx, 128, True)
+        self._conns = set()
+        self._queue = []
+        n = name.encode()
+        self._adv = b&#x27;\x02\x01\x06&#x27; + bytes((len(n) + 1, 0x09)) + n     # 이름
+        u = bytes(_SVC)
+        self._resp = bytes((len(u) + 1, 0x07)) + u                       # 서비스 번호
+        self._advertise()
+        print(&#x27;BLE 켜짐:&#x27;, name)
+
+    def _advertise(self):
+        self._ble.gap_advertise(100000, adv_data=self._adv, resp_data=self._resp)
+
+    def _irq(self, event, data):
+        if event == _IRQ_CENTRAL_CONNECT:
+            self._conns.add(data[0])
+            print(&#x27;BLE 연결됨&#x27;)
+        elif event == _IRQ_CENTRAL_DISCONNECT:
+            self._conns.discard(data[0])
+            print(&#x27;BLE 끊김 - 다시 기다려요&#x27;)
+            self._advertise()
+        elif event == _IRQ_GATTS_WRITE and data[1] == self._rx:
+            raw = self._ble.gatts_read(self._rx)
+            try:
+                text = raw.decode()
+            except Exception:
+                return
+            for part in text.replace(&#x27;\r&#x27;, &#x27;\n&#x27;).split(&#x27;\n&#x27;):
+                if part:
+                    self._queue.append(part)
+            if len(self._queue) &gt; 20:          # 너무 쌓이면 오래된 것부터 버린다
+                self._queue = self._queue[-20:]
+
+    def read(self):
+        if self._queue:
+            return self._queue.pop(0)
+        return None
+
+    def send(self, text):
+        for c in self._conns:
+            try:
+                self._ble.gatts_notify(c, self._tx, str(text).encode())
+            except Exception:
+                pass
+
+    def connected(self):
+        return len(self._conns) &gt; 0
+
+
+def init(name=&quot;ESP32&quot;):
+    return _BLEUART(name)
+</code></pre></details><h2>노트북 방법 B (Thonny, 로컬 Python 3)</h2><details><summary>B0_설치확인.py</summary><pre><button class="copy">복사</button><code># B0. 노트북 준비 확인 — 특강 전에 실행해서 세 줄이 모두 OK인지 봐요
+import sys
+print(&quot;파이썬&quot;, sys.version.split()[0], &quot;(3.9~3.12 권장)&quot;)
+ok = True
+for name in [&quot;cv2&quot;, &quot;mediapipe&quot;, &quot;bleak&quot;]:
+    try:
+        m = __import__(name)
+        print(&quot;OK &quot;, name, getattr(m, &quot;__version__&quot;, &quot;&quot;))
+    except Exception as e:
+        ok = False
+        print(&quot;없음&quot;, name, &quot;→ pip install&quot;, {&quot;cv2&quot;: &quot;opencv-python&quot;, &quot;mediapipe&quot;: &quot;mediapipe==0.10.14&quot;, &quot;bleak&quot;: &quot;bleak&quot;}[name])
+if ok:
+    import cv2
+    cap = cv2.VideoCapture(0)
+    print(&quot;OK  카메라&quot; if cap.read()[0] else &quot;확인 필요: 카메라를 열지 못했어요(다른 프로그램이 쓰는 중인지 확인)&quot;)
+    cap.release()
+    import mediapipe as mp
+    print(&quot;OK  손 인식 모듈&quot; if hasattr(mp, &quot;solutions&quot;) else &quot;확인 필요: mediapipe==0.10.14로 다시 설치&quot;)
+    import bluetooth
+    bluetooth.scan(4)
+</code></pre></details><details><summary>B1_글자보내기.py</summary><h3>빈칸판</h3><pre><button class="copy">복사</button><code># 실습 B1. 노트북에서 블루투스로 글자 보내기 (인공지능과 피지컬 컴퓨팅 Ⅲ-1-③ 1차시)
+# 보드에는 E3_BLE_색바꾸기.py가 돌고 있어야 해요
+import bluetooth                      # 같은 폴더의 bluetooth.py
+
+NAME = &#x27;ES07&#x27;                         # ← 내 보드 이름
+
+b = bluetooth.____(NAME)
+
+while True:
+    key = input(&#x27;r, g, b: 색 / 0: 끄기 / q: 끝 &gt; &#x27;).strip()
+    if key == &#x27;q&#x27;:
+        break
+    b.____(key)
+
+b.send(&#x27;0&#x27;)
+b.__________()
+</code></pre><details><summary>완성판 보기</summary><pre><button class="copy">복사</button><code># 실습 B1. 노트북에서 블루투스로 글자 보내기 (인공지능과 피지컬 컴퓨팅 Ⅲ-1-③ 1차시)
+# 보드에는 E3_BLE_색바꾸기.py가 돌고 있어야 해요
+import bluetooth                      # 같은 폴더의 bluetooth.py
+
+NAME = &#x27;ES07&#x27;                         # ← 내 보드 이름
+
+b = bluetooth.init(NAME)
+
+while True:
+    key = input(&#x27;r, g, b: 색 / 0: 끄기 / q: 끝 &gt; &#x27;).strip()
+    if key == &#x27;q&#x27;:
+        break
+    b.send(key)
+
+b.send(&#x27;0&#x27;)
+b.disconnect()
+</code></pre></details></details><details><summary>B2_손가락개수.py</summary><h3>빈칸판</h3><pre><button class="copy">복사</button><code># 실습 B2. 편 손가락 개수 → 블루투스 → LED 링 (인공지능과 피지컬 컴퓨팅 Ⅲ-1-② 2차시를 블루투스로)
+# 보드에는 E4_BLE_손가락받기.py가 돌고 있어야 해요. 끝낼 때는 카메라 창에서 q
+import cv2
+import mediapipe as mp
+import bluetooth
+
+NAME = &#x27;ES07&#x27;                         # ← 내 보드 이름
+b = bluetooth.init(NAME)
+
+hands = mp.solutions.hands.Hands(max_num_hands=1)
+draw = mp.solutions.drawing_utils
+cap = cv2.VideoCapture(0)
+prev_count = -1
+
+while True:
+    ok, frame = cap.read()
+    if not ok:
+        break
+    frame = cv2.flip(frame, 1)
+    result = hands.process(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+
+    count = 0
+    if result.multi_hand_landmarks:
+        hand = result.multi_hand_landmarks[0]
+        draw.draw_landmarks(frame, hand, mp.solutions.hands.HAND_CONNECTIONS)
+        lm = hand.landmark
+        for tip in [8, 12, 16, 20]:            # 검지, 중지, 약지, 새끼의 끝
+            if lm[tip].y ___ lm[tip - 2].y:      # 끝이 두 마디 아래 관절보다 위면 편 것
+                count ___ 1
+
+    if count ___ prev_count:                    # 개수가 바뀐 순간에만 보낸다
+        prev_count = count
+        b.send(___(count * 3))                 # 손가락 하나에 LED 3개
+        print(&#x27;보냄:&#x27;, count * 3)
+
+    cv2.putText(frame, f&#x27;fingers: {count}&#x27;, (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+    cv2.imshow(&#x27;Fingers to BLE&#x27;, frame)
+    if cv2.waitKey(1) == ord(&#x27;q&#x27;):
+        break
+
+b.send(&#x27;0&#x27;)
+b.disconnect()
+cap.release()
+cv2.destroyAllWindows()
+</code></pre><details><summary>완성판 보기</summary><pre><button class="copy">복사</button><code># 실습 B2. 편 손가락 개수 → 블루투스 → LED 링 (인공지능과 피지컬 컴퓨팅 Ⅲ-1-② 2차시를 블루투스로)
+# 보드에는 E4_BLE_손가락받기.py가 돌고 있어야 해요. 끝낼 때는 카메라 창에서 q
+import cv2
+import mediapipe as mp
+import bluetooth
+
+NAME = &#x27;ES07&#x27;                         # ← 내 보드 이름
+b = bluetooth.init(NAME)
+
+hands = mp.solutions.hands.Hands(max_num_hands=1)
+draw = mp.solutions.drawing_utils
+cap = cv2.VideoCapture(0)
+prev_count = -1
+
+while True:
+    ok, frame = cap.read()
+    if not ok:
+        break
+    frame = cv2.flip(frame, 1)
+    result = hands.process(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+
+    count = 0
+    if result.multi_hand_landmarks:
+        hand = result.multi_hand_landmarks[0]
+        draw.draw_landmarks(frame, hand, mp.solutions.hands.HAND_CONNECTIONS)
+        lm = hand.landmark
+        for tip in [8, 12, 16, 20]:            # 검지, 중지, 약지, 새끼의 끝
+            if lm[tip].y &lt; lm[tip - 2].y:      # 끝이 두 마디 아래 관절보다 위면 편 것
+                count += 1
+
+    if count != prev_count:                    # 개수가 바뀐 순간에만 보낸다
+        prev_count = count
+        b.send(str(count * 3))                 # 손가락 하나에 LED 3개
+        print(&#x27;보냄:&#x27;, count * 3)
+
+    cv2.putText(frame, f&#x27;fingers: {count}&#x27;, (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+    cv2.imshow(&#x27;Fingers to BLE&#x27;, frame)
+    if cv2.waitKey(1) == ord(&#x27;q&#x27;):
+        break
+
+b.send(&#x27;0&#x27;)
+b.disconnect()
+cap.release()
+cv2.destroyAllWindows()
+</code></pre></details></details><details><summary>B3_손끝좌표_시연.py</summary><pre><button class="copy">복사</button><code># 시연 B3. 검지 끝 좌표를 &#x27;POS,가로,세로&#x27;로 보내기 (인공지능과 피지컬 컴퓨팅 Ⅲ-1-③ 2차시)
+# 보드에는 E5_BLE_손끝좌표_시연.py
+import cv2
+import mediapipe as mp
+import bluetooth
+import time
+
+NAME = &#x27;ES07&#x27;
+b = bluetooth.init(NAME)
+
+hands = mp.solutions.hands.Hands(max_num_hands=1)
+draw = mp.solutions.drawing_utils
+cap = cv2.VideoCapture(0)
+SEND_GAP = 0.1                        # 1초에 10번까지만 보낸다
+last_send = 0
+
+while True:
+    ok, frame = cap.read()
+    if not ok:
+        break
+    frame = cv2.flip(frame, 1)
+    h, w, _ = frame.shape
+    result = hands.process(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+    if result.multi_hand_landmarks:
+        hand = result.multi_hand_landmarks[0]
+        draw.draw_landmarks(frame, hand, mp.solutions.hands.HAND_CONNECTIONS)
+        tip = hand.landmark[8]
+        px = max(0, min(100, int(tip.x * 100)))
+        py = max(0, min(100, int(tip.y * 100)))
+        cv2.circle(frame, (int(tip.x * w), int(tip.y * h)), 10, (0, 0, 255), -1)
+        cv2.putText(frame, f&#x27;{px},{py}&#x27;, (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+        now = time.time()
+        if now - last_send &gt;= SEND_GAP:
+            last_send = now
+            b.send(f&#x27;POS,{px},{py}&#x27;)
+    cv2.imshow(&#x27;Finger to BLE&#x27;, frame)
+    if cv2.waitKey(1) == ord(&#x27;q&#x27;):
+        break
+
+b.disconnect()
+cap.release()
+cv2.destroyAllWindows()
+</code></pre></details><details><summary>bluetooth.py</summary><pre><button class="copy">복사</button><code># bluetooth.py — 노트북에서 ESP32(ESP32BLE.py)로 글자를 보내는 특강용 라이브러리
+# 필요: pip install bleak      (코드와 같은 폴더에 이 파일을 둬요)
+#   b = bluetooth.init(&quot;ES07&quot;)    # 보드 이름(또는 주소)으로 찾아 연결. 몇 초 걸려요
+#   b.send(&quot;r&quot;)                   # 글자 보내기 (끝에 줄 바꿈을 붙여 보내요)
+#   b.disconnect()
+#   bluetooth.scan()              # 주변 BLE 기기 이름 보기
+import asyncio
+import threading
+
+from bleak import BleakClient, BleakScanner
+
+RX = &quot;6e400002-b5a3-f393-e0a9-e50e24dcca9e&quot;   # 노트북 → 보드
+
+
+class _Link:
+    def __init__(self, target, timeout=15):
+        self._loop = asyncio.new_event_loop()
+        threading.Thread(target=self._loop.run_forever, daemon=True).start()
+        self._client = self._run(self._connect(target, timeout), timeout + 20)
+        print(&quot;연결됨:&quot;, target)
+
+    def _run(self, coro, timeout=10):
+        return asyncio.run_coroutine_threadsafe(coro, self._loop).result(timeout)
+
+    async def _connect(self, target, timeout):
+        print(target, &quot;을(를) 찾는 중...&quot;)
+        if &quot;:&quot; in target or len(target) &gt; 20:               # 주소로 찾기
+            dev = await BleakScanner.find_device_by_address(target, timeout=timeout)
+        else:                                               # 이름으로 찾기
+            dev = await BleakScanner.find_device_by_filter(
+                lambda d, ad: (ad.local_name or d.name or &quot;&quot;) == target, timeout=timeout)
+        if dev is None:
+            raise RuntimeError(f&quot;&#x27;{target}&#x27;을(를) 찾지 못했어요. 보드 이름, 보드의 BLE 프로그램 실행, 다른 기기와의 연결을 확인해요.&quot;)
+        client = BleakClient(dev)
+        await client.connect()
+        return client
+
+    def send(self, text):
+        data = (str(text) + &quot;\n&quot;).encode()
+        self._run(self._client.write_gatt_char(RX, data, response=False))
+
+    def disconnect(self):
+        try:
+            self._run(self._client.disconnect())
+        finally:
+            self._loop.call_soon_threadsafe(self._loop.stop)
+        print(&quot;연결을 끊었어요.&quot;)
+
+
+def init(target):
+    return _Link(target)
+
+
+def scan(seconds=5):
+    async def _scan():
+        found = await BleakScanner.discover(timeout=seconds, return_adv=True)
+        return sorted({(ad.local_name or d.name or &quot;&quot;) for d, ad in found.values()} - {&quot;&quot;})
+    names = asyncio.run(_scan())
+    print(&quot;찾은 기기:&quot;, &quot;, &quot;.join(names) if names else &quot;없음&quot;)
+    return names
+</code></pre></details><script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+  const t=b.nextElementSibling.textContent;navigator.clipboard.writeText(t).then(()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1200)});
+}));
+</script></main></body></html>
