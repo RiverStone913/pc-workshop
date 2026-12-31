@@ -8,18 +8,18 @@
 <p class="lead">특강 1주 전에 노트북을 준비해 주세요. 설치가 안 되어도 <a href="hand.html">방법 A</a>로 같은 실습을 할 수 있어요.</p>
 <h2>노트북 준비 (방법 B)</h2>
 <ol>
-<li><b>Arduino IDE 2</b>를 설치해요(arduino.cc). 오렌지보드를 꽂았는데 포트가 안 보이면 CH340 드라이버를 설치해요. 보드 종류는 <b>Arduino Uno</b>.</li>
-<li><b>Thonny</b>를 설치해요(thonny.org). ESP32는 오른쪽 아래 인터프리터를 <b>MicroPython (ESP32)</b>로 골라요. 포트가 안 보이면 CP210x 또는 CH340 드라이버.</li>
+<li><b>Arduino IDE 2</b>를 설치해요(arduino.cc). 오렌지보드는 <b>FTDI 드라이버</b>를 써요. 꽂았는데 포트가 안 보이면 <a href="https://ftdichip.com/drivers/vcp-drivers/" target="_blank" rel="noopener">FTDI VCP 드라이버(ftdichip.com)</a>를 설치해요. 보드 종류는 <b>Arduino Uno</b>.</li>
+<li><b>Thonny</b>를 설치해요(thonny.org). ESP32는 오른쪽 아래 인터프리터를 <b>MicroPython (ESP32)</b>로 골라요. ESP32는 <b>CP210x 드라이버</b>를 미리 설치해야 해요: <a href="https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers" target="_blank" rel="noopener">CP210x VCP 드라이버(silabs.com)</a>의 Downloads에서 Windows용을 받아요.</li>
 <li>Thonny에서 <b>도구 → 시스템 셸 열기</b>를 누르고 아래 한 줄을 입력해요.
 <pre>pip install mediapipe==0.10.14 opencv-python bleak</pre></li>
 <li><a href="code.html">코드</a>에서 받은 <code>3_노트북_방법B/B0_설치확인.py</code>를 Thonny(인터프리터: 로컬 Python 3)에서 실행해 OK가 모두 나오는지 봐요.</li>
 <li>노트북의 블루투스를 켜 두어요.</li>
 </ol>
-<h2>방법 A로 할 때</h2>
+<h2>방법 A. 웹 앱으로 연결하고 테스트 해보기</h2>
 <ul>
 <li>블루투스가 있는 PC의 <b>크롬</b> 또는 <b>엣지</b>에서 <a href="hand.html">손 인식 → 블루투스</a>를 열어요.</li>
 <li>아이폰·아이패드의 사파리와 크롬은 웹 블루투스를 지원하지 않아요.</li>
-<li>손 인식 모델을 cdn.jsdelivr.net과 storage.googleapis.com에서 받아요. 학교 망에서 막히면 휴대폰 핫스팟으로 한 번 열어 보세요.</li>
+<li>손 인식 모델은 cdn.jsdelivr.net과 storage.googleapis.com을 참조해요. 학교 망에서 막히면 휴대폰 핫스팟으로 한 번 열어 보세요.</li>
 </ul>
 <h2>준비물 (1인)</h2>
 <table>
