@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>회로도 · 오렌지보드·ESP32 피지컬 컴퓨팅 특강</title>
 <link rel="stylesheet" href="style.css"></head>
-<body><header class="top"><div class="in"><b>피지컬 컴퓨팅 특강</b><a href="index.html" class="">처음</a><a href="circuits.html" class="on">회로도</a><a href="code.html" class="">코드</a><a href="remote.html" class="">웹 리모컨</a><a href="hand.html" class="">손 인식 → 블루투스</a><a href="setup.html" class="">준비와 설치</a></div></header>
+<body><header class="top"><div class="in"><b>피지컬 컴퓨팅 특강</b><a href="index.html" class="">처음</a><a href="qna.html" class="">질의응답</a><a href="circuits.html" class="on">회로도</a><a href="code.html" class="">코드</a><a href="remote.html" class="">웹 리모컨</a><a href="hand.html" class="">손 인식 → 블루투스</a><a href="setup.html" class="">준비와 설치</a></div></header>
 <main><h1>회로도와 핀 연결표</h1>
 <p class="lead">실습마다 보드의 어느 핀에 무엇을 꽂는지 그림과 표로 정리했어요. 브레드보드의 번호는 그림의 세로줄 번호예요.</p>
 <div class="note"><b>브레드보드 읽는 법</b>: 같은 번호의 세로줄(a~e)은 안에서 이어져 있어요. 가운데 홈 아래(f~j)는 따로예요. 맨 위의 <b style="color:#D7263D">+ 줄</b>과 <b style="color:#2B74A8">− 줄</b>은 가로로 길게 이어져 있어요.</div>
@@ -33,5 +33,5 @@
 <div class="note b">리모컨 버튼 O = 열기, C = 닫기. 서보 선 색은 제품에 따라 갈색 대신 검정, 주황 대신 노랑일 수 있어요.</div><h2 id="E2">E2~E5 ESP32와 LED 링</h2>
 <p class="lead" style="font-size:.95rem">수업 사례: 인공지능과 피지컬 컴퓨팅 Ⅱ-1-⑤</p>
 <figure><img src="img/E2.svg" alt="E2~E5 ESP32와 LED 링 회로도" loading="lazy"><figcaption>그림의 선 색은 설명을 위한 것이에요. 실제 점퍼선 색은 달라도 돼요.</figcaption></figure>
-<table><tr><th style="width:110px">보드 핀</th><th>이어지는 곳</th><th>브레드보드 자리·참고</th></tr><tr><td class="pin">D14의 S</td><td>LED 링 DI(IN, 신호)</td><td></td></tr><tr><td class="pin">D14의 V</td><td>LED 링 VCC(5V, +)</td><td>노란 점퍼는 5V 쪽</td></tr><tr><td class="pin">D14의 G</td><td>LED 링 GND(−)</td><td></td></tr></table>
+<table><tr><th style="width:110px">보드 핀</th><th>이어지는 곳</th><th>브레드보드 자리·참고</th></tr><tr><td class="pin">D14의 S</td><td>LED 링 DI(IN, 신호)</td><td>D14는 실드 아래쪽 줄(D34·D35·D32·D33·D25·D26·D27·D14·D12·D13)</td></tr><tr><td class="pin">D14의 V</td><td>LED 링 VCC(5V, +)</td><td></td></tr><tr><td class="pin">D14의 G</td><td>LED 링 GND(−)</td><td>그림에서는 갈색 선</td></tr></table>
 <div class="note b">E3·E4·E5는 E2와 같은 회로 그대로예요(블루투스는 보드 안에 있어요). 실드의 같은 번호 S·V·G 한 묶음에 글자를 맞춰 꽂아요.</div></main></body></html>

@@ -8,6 +8,7 @@ header.top .in{max-width:1100px;margin:0 auto;padding:14px 18px;display:flex;fle
 header.top b{font-size:1.05rem;margin-right:12px}
 header.top a{color:#F3EDE4;text-decoration:none;font-size:.95rem;padding:4px 2px;border-bottom:2px solid transparent}
 header.top a.on,header.top a:hover{border-bottom-color:#F0A35E}
+header.top a[href="qna.html"]{color:#F0A35E;font-weight:700}
 main{max-width:1100px;margin:0 auto;padding:24px 18px 64px}
 h1{font-size:1.8rem;margin:.2em 0 .3em}
 h2{font-size:1.35rem;margin:2.2em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
