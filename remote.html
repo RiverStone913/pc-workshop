@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>웹 리모컨 · 오렌지보드·ESP32 피지컬 컴퓨팅 특강</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><div class="in"><b>피지컬 컴퓨팅 특강</b><a href="index.html" class="">처음</a><a href="circuits.html" class="">회로도</a><a href="code.html" class="">코드</a><a href="remote.html" class="on">웹 리모컨</a><a href="hand.html" class="">손 인식 → 블루투스</a><a href="setup.html" class="">준비와 설치</a></div></header>
+<main><h1>웹 리모컨</h1>
+<p class="lead">앱 설치 없이 크롬·엣지에서 오렌지 BLE 보드와 ESP32에 글자를 보내고, 보드가 보내는 글자를 받아요. 아이폰은 Bluefy 앱에서 열어요.</p>
+<style>
+.rm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.rm{grid-template-columns:1fr}}
+.rm section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.rm h3{margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.row input[type=text]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:9em}
+.rm button{font:inherit;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:#EFEAE0;cursor:pointer}
+.rm button.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rm button:disabled{opacity:.45;cursor:default}
+#state{font-weight:700}
+.pad{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.key{border:1px solid var(--line);border-radius:10px;padding:8px;background:#FBFAF6;text-align:center}
+.key button{width:100%;font-size:1.05rem;padding:12px 6px;font-weight:700}
+.key label{display:block;font-size:.8rem;color:var(--soft);margin-top:6px}
+.key input{width:3.2em;text-align:center;font:inherit;font-family:Consolas,monospace;padding:2px;border:1px solid var(--line);border-radius:6px}
+#log{height:260px;overflow:auto;background:var(--code);color:#F3F1EA;border-radius:8px;padding:10px;font-family:Consolas,'Courier New',monospace;font-size:.9rem;white-space:pre-wrap;margin:0}
+.k-1{border-top:4px solid #888}.k-r{border-top:4px solid #D9453B}.k-g{border-top:4px solid #3A9A4E}.k-b{border-top:4px solid #2B74A8}
+</style>
+<div class="rm">
+<section>
+<h3>1. 연결</h3>
+<div class="row"><label>이름 앞글자 <input type="text" id="prefix" value="OR" placeholder="OR07, ES07"></label>
+<button class="pri" id="connect">보드 찾아 연결하기</button><button id="disconnect" disabled>연결 끊기</button></div>
+<p class="row">상태: <span id="state">연결 안 됨</span></p>
+<p style="font-size:.9rem;color:var(--soft);margin:.3em 0 0">오렌지보드는 <b>OR</b>+내 번호(예: OR07), ESP32는 <b>ES</b>+내 번호(예: ES07). 이름 칸을 비우면 주변 기기를 모두 보여 줘요.</p>
+<h3 style="margin-top:18px">2. 버튼 누르기</h3>
+<div class="pad" id="pad"></div>
+<p style="font-size:.9rem;color:var(--soft)">버튼 아래 칸에서 보낼 글자를 바꿀 수 있어요(예: E3에서는 r, g, b, 0). 바꾼 글자는 이 브라우저에 기억돼요. <button id="reset" style="padding:3px 10px;font-size:.85rem">처음 글자로</button></p>
+<div class="row"><input type="text" id="free" placeholder="직접 보낼 글자" style="width:12em"><button id="sendfree" disabled>보내기</button>
+<label style="font-size:.9rem"><input type="checkbox" id="nl" checked> 끝에 줄바꿈(\n) 붙이기</label></div>
+</section>
+<section>
+<h3>3. 주고받은 글자</h3>
+<pre id="log"></pre>
+<div class="row"><button id="clear">지우기</button></div>
+<p style="font-size:.9rem;color:var(--soft)">→ 는 보낸 글자, ← 는 보드가 보낸 글자예요. O5에서는 1초마다 <code>light=523</code> 같은 줄이 올라와요.</p>
+</section>
+</div>
+<h2>실습별 버튼</h2>
+<table><tr><th>실습</th><th>보드</th><th>버튼 글자</th></tr>
+<tr><td class="pin">O4</td><td>오렌지보드 · O2 회로</td><td>켜기 1(세 색 모두), 끄기 0, 빨강 R, 초록 G, 파랑 B</td></tr>
+<tr><td class="pin">O5</td><td>오렌지보드 · O2 회로</td><td>켜기 1, 끄기 0 · 아래 창에 light=값이 1초마다</td></tr>
+<tr><td class="pin">O6</td><td>오렌지보드 · 서보</td><td>열기 O, 닫기 C</td></tr>
+<tr><td class="pin">E3</td><td>ESP32 · LED 링</td><td>버튼 글자를 r, g, b, 0으로 바꿔서</td></tr>
+</table>
+<script>
+const SERVICE='6e400001-b5a3-f393-e0a9-e50e24dcca9e', RX='6e400002-b5a3-f393-e0a9-e50e24dcca9e', TX='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+const KEYS=[['켜기','1','k-1'],['끄기','0','k-1'],['빨강','R','k-r'],['초록','G','k-g'],['파랑','B','k-b'],['열기','O','k-1'],['닫기','C','k-1']];
+const $=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder();
+let device=null, writer=null, buf='';
+function load(){try{return JSON.parse(localStorage.getItem('pcw-remote-keys')||'null')}catch(e){return null}}
+function save(v){try{localStorage.setItem('pcw-remote-keys',JSON.stringify(v))}catch(e){}}
+function log(t){const l=$('log');l.textContent+=t+'\n';l.scrollTop=l.scrollHeight}
+function draw(){
+  const saved=load()||{}; $('pad').innerHTML='';
+  KEYS.forEach(([name,ch,cls],i)=>{
+    const d=document.createElement('div');d.className='key '+cls;
+    const v=saved[i]!==undefined?saved[i]:ch;
+    d.innerHTML=`<button class="send" disabled>${name}</button><label>글자 <input maxlength="8" value="${v.replace(/"/g,'&quot;')}"></label>`;
+    const inp=d.querySelector('input');
+    inp.addEventListener('input',()=>{const s=load()||{};s[i]=inp.value;save(s)});
+    d.querySelector('button').addEventListener('click',()=>send(inp.value));
+    $('pad').appendChild(d);
+  });
+  setEnabled(!!writer);
+}
+function setEnabled(on){document.querySelectorAll('.send').forEach(b=>b.disabled=!on);$('sendfree').disabled=!on;$('disconnect').disabled=!on;$('connect').disabled=on}
+async function send(t){
+  if(!writer||!t)return;
+  const data=enc.encode(t+($('nl').checked?'\n':''));
+  try{ if(writer.writeValueWithoutResponse) await writer.writeValueWithoutResponse(data); else await writer.writeValue(data); log('→ '+t) }
+  catch(e){ log('보내기 실패: '+e.message) }
+}
+function gone(){writer=null;setEnabled(false);$('state').textContent='연결 끊김';log('— 연결이 끊어졌어요 —')}
+$('connect').onclick=async()=>{
+  if(!navigator.bluetooth){alert('이 브라우저는 웹 블루투스를 쓸 수 없어요. PC 크롬·엣지 또는 아이폰 Bluefy에서 열어 주세요.');return}
+  const p=$('prefix').value.trim();
+  const opt=p?{filters:[{namePrefix:p}],optionalServices:[SERVICE]}:{acceptAllDevices:true,optionalServices:[SERVICE]};
+  try{
+    $('state').textContent='찾는 중…';
+    device=await navigator.bluetooth.requestDevice(opt);
+    device.addEventListener('gattserverdisconnected',gone);
+    const server=await device.gatt.connect();
+    const svc=await server.getPrimaryService(SERVICE);
+    writer=await svc.getCharacteristic(RX);
+    const notifier=await svc.getCharacteristic(TX);
+    notifier.addEventListener('characteristicvaluechanged',e=>{
+      buf+=dec.decode(e.target.value);
+      let i; while((i=buf.search(/\r?\n/))>=0){const line=buf.slice(0,i);buf=buf.slice(i).replace(/^\r?\n/,'');if(line)log('← '+line)}
+    });
+    await notifier.startNotifications();
+    $('state').textContent=(device.name||'이름 없음')+'에 연결됨';log('— '+(device.name||'')+' 연결 —');setEnabled(true);
+  }catch(e){ $('state').textContent='연결 안 됨'; if(e.name!=='NotFoundError')log('연결 실패: '+e.message) }
+};
+$('disconnect').onclick=()=>{if(device&&device.gatt.connected)device.gatt.disconnect()};
+$('sendfree').onclick=()=>{send($('free').value)};
+$('free').addEventListener('keydown',e=>{if(e.key==='Enter')send($('free').value)});
+$('clear').onclick=()=>{$('log').textContent=''};
+$('reset').onclick=()=>{save({});draw()};
+draw();
+</script>
+</main></body></html>

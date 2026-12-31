@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>코드 · 오렌지보드·ESP32 피지컬 컴퓨팅 특강</title>
 <link rel="stylesheet" href="style.css"></head>
-<body><header class="top"><div class="in"><b>피지컬 컴퓨팅 특강</b><a href="index.html" class="">처음</a><a href="circuits.html" class="">회로도</a><a href="code.html" class="on">코드</a><a href="hand.html" class="">손 인식 → 블루투스</a><a href="setup.html" class="">준비와 설치</a></div></header>
+<body><header class="top"><div class="in"><b>피지컬 컴퓨팅 특강</b><a href="index.html" class="">처음</a><a href="circuits.html" class="">회로도</a><a href="code.html" class="on">코드</a><a href="remote.html" class="">웹 리모컨</a><a href="hand.html" class="">손 인식 → 블루투스</a><a href="setup.html" class="">준비와 설치</a></div></header>
 <main><h1>실습 코드</h1>
 <p class="lead">빈칸판은 실습 때, 완성판은 실습이 끝난 뒤에 써요. 아두이노 파일은 같은 이름의 폴더에 들어 있어야 열려요(zip을 풀면 그대로 돼요).</p>
 <p><a class="btn o" href="files/code_blank.zip" download>빈칸판 내려받기 (zip)</a><a class="btn" href="files/code_full.zip" download>완성판 내려받기 (zip)</a></p>
@@ -160,19 +160,28 @@ void loop() {
     BTSerial.write(Serial.read());
   }
 }
-</code></pre></details></details><details><summary>O4_BLE_리모컨.ino</summary><h3>빈칸판</h3><pre><button class="copy">복사</button><code>// 실습 O4. 스마트폰·PC 웹 리모컨으로 LED와 부저 켜기 (사물인터넷과 자동화 10일차 2·3교시)
-// 리모컨: https://riverstone913.github.io/iot-site/remote/  (앱 설치 없이 크롬·엣지에서)
-// 회로: 부저 + → D8, − → GND. LED는 보드의 13번 LED
+</code></pre></details></details><details><summary>O4_BLE_리모컨.ino</summary><h3>빈칸판</h3><pre><button class="copy">복사</button><code>// 실습 O4. 웹 리모컨으로 3색 LED 켜기 (사물인터넷과 자동화 10일차 2·3교시)
+// 리모컨: https://riverstone913.github.io/pc-workshop/remote.html  (앱 설치 없이 크롬·엣지에서)
+// 회로: O2 회로 그대로(3색 LED 모듈 R → D9, G → D10, B → D11, − → GND). 4·5번은 비워 둬요
 #include &lt;SoftwareSerial.h&gt;
 
 SoftwareSerial BTSerial(4, 5);
-const int LED = 13;
-const int BUZZER = 8;
+const int R = 9;
+const int G = 10;
+const int B = 11;
+
+void color(int r, int g, int b) {  // 세 색을 한 번에 켜고 끄기
+  digitalWrite(R, r);
+  digitalWrite(G, g);
+  digitalWrite(B, b);
+}
 
 void setup() {
   Serial.begin(9600);
   BTSerial.begin(9600);
-  pinMode(LED, OUTPUT);
+  pinMode(R, OUTPUT);
+  pinMode(G, OUTPUT);
+  pinMode(B, OUTPUT);
 }
 
 void loop() {
@@ -180,28 +189,41 @@ void loop() {
     char data = BTSerial.____();   // 글자 하나 읽기
     Serial.println(data);          // 무엇이 왔는지 PC에서 확인
 
-    if (data == &#x27;___&#x27;) {             // &quot;켜기&quot; 버튼
-      digitalWrite(LED, HIGH);
+    if (data == &#x27;___&#x27;) {             // &quot;켜기&quot; 버튼: 세 색 모두
+      color(HIGH, HIGH, HIGH);
     } else if (data == &#x27;0&#x27;) {      // &quot;끄기&quot; 버튼
-      digitalWrite(LED, LOW);
-    } else if (data == &#x27;P&#x27;) {      // &quot;소리&quot; 버튼
-      tone(BUZZER, 880, ___);
+      color(LOW, LOW, LOW);
+    } else if (data == &#x27;R&#x27;) {      // &quot;빨강&quot; 버튼
+      color(____, LOW, LOW);
+    } else if (data == &#x27;G&#x27;) {      // &quot;초록&quot; 버튼
+      color(LOW, HIGH, LOW);
+    } else if (data == &#x27;B&#x27;) {      // &quot;파랑&quot; 버튼
+      color(LOW, LOW, HIGH);
     }
   }
 }
-</code></pre><details><summary>완성판 보기</summary><pre><button class="copy">복사</button><code>// 실습 O4. 스마트폰·PC 웹 리모컨으로 LED와 부저 켜기 (사물인터넷과 자동화 10일차 2·3교시)
-// 리모컨: https://riverstone913.github.io/iot-site/remote/  (앱 설치 없이 크롬·엣지에서)
-// 회로: 부저 + → D8, − → GND. LED는 보드의 13번 LED
+</code></pre><details><summary>완성판 보기</summary><pre><button class="copy">복사</button><code>// 실습 O4. 웹 리모컨으로 3색 LED 켜기 (사물인터넷과 자동화 10일차 2·3교시)
+// 리모컨: https://riverstone913.github.io/pc-workshop/remote.html  (앱 설치 없이 크롬·엣지에서)
+// 회로: O2 회로 그대로(3색 LED 모듈 R → D9, G → D10, B → D11, − → GND). 4·5번은 비워 둬요
 #include &lt;SoftwareSerial.h&gt;
 
 SoftwareSerial BTSerial(4, 5);
-const int LED = 13;
-const int BUZZER = 8;
+const int R = 9;
+const int G = 10;
+const int B = 11;
+
+void color(int r, int g, int b) {  // 세 색을 한 번에 켜고 끄기
+  digitalWrite(R, r);
+  digitalWrite(G, g);
+  digitalWrite(B, b);
+}
 
 void setup() {
   Serial.begin(9600);
   BTSerial.begin(9600);
-  pinMode(LED, OUTPUT);
+  pinMode(R, OUTPUT);
+  pinMode(G, OUTPUT);
+  pinMode(B, OUTPUT);
 }
 
 void loop() {
@@ -209,37 +231,52 @@ void loop() {
     char data = BTSerial.read();   // 글자 하나 읽기
     Serial.println(data);          // 무엇이 왔는지 PC에서 확인
 
-    if (data == &#x27;1&#x27;) {             // &quot;켜기&quot; 버튼
-      digitalWrite(LED, HIGH);
+    if (data == &#x27;1&#x27;) {             // &quot;켜기&quot; 버튼: 세 색 모두
+      color(HIGH, HIGH, HIGH);
     } else if (data == &#x27;0&#x27;) {      // &quot;끄기&quot; 버튼
-      digitalWrite(LED, LOW);
-    } else if (data == &#x27;P&#x27;) {      // &quot;소리&quot; 버튼
-      tone(BUZZER, 880, 200);
+      color(LOW, LOW, LOW);
+    } else if (data == &#x27;R&#x27;) {      // &quot;빨강&quot; 버튼
+      color(HIGH, LOW, LOW);
+    } else if (data == &#x27;G&#x27;) {      // &quot;초록&quot; 버튼
+      color(LOW, HIGH, LOW);
+    } else if (data == &#x27;B&#x27;) {      // &quot;파랑&quot; 버튼
+      color(LOW, LOW, HIGH);
     }
   }
 }
 </code></pre></details></details><details><summary>O5_BLE_센서보내기.ino</summary><h3>빈칸판</h3><pre><button class="copy">복사</button><code>// 실습 O5. 조도 센서 값을 스마트폰으로 보내면서 명령도 받기 (사물인터넷과 자동화 10일차 2교시 실습 3)
 // 회로: O2의 조도 센서 회로 그대로(5V → 10kΩ → A0 → 조도 센서 → GND, 어두울수록 큰 값).
+// 불빛: O2의 3색 LED 모듈 그대로(R → D9, G → D10, B → D11). 리모컨 1 = 모두 켜기, 0 = 끄기
+// 리모컨: https://riverstone913.github.io/pc-workshop/remote.html
 // delay 대신 millis로 &quot;1초 지났나?&quot;만 확인해요
 #include &lt;SoftwareSerial.h&gt;
 
 SoftwareSerial BTSerial(4, 5);
 const int CDS = A0;
-const int LED = 13;
+const int R = 9;
+const int G = 10;
+const int B = 11;
 unsigned long lastSend = 0;        // 마지막으로 보낸 시각
 
 void setup() {
   Serial.begin(9600);
   BTSerial.begin(9600);
-  pinMode(LED, OUTPUT);
+  pinMode(R, OUTPUT);
+  pinMode(G, OUTPUT);
+  pinMode(B, OUTPUT);
 }
 
 void loop() {
   // 1) 스마트폰에서 온 명령
   if (BTSerial.available()) {
     char data = BTSerial.read();
-    if (data == &#x27;1&#x27;) digitalWrite(LED, HIGH);
-    if (data == &#x27;0&#x27;) digitalWrite(LED, LOW);
+    int level = LOW;
+    if (data == &#x27;1&#x27;) level = HIGH;        // 1이면 켜기
+    if (data == &#x27;1&#x27; || data == &#x27;0&#x27;) {     // 1이나 0일 때만 바꿔요
+      digitalWrite(R, level);
+      digitalWrite(G, level);
+      digitalWrite(B, level);
+    }
   }
 
   // 2) 1초마다 센서 값 보내기
@@ -253,26 +290,37 @@ void loop() {
 }
 </code></pre><details><summary>완성판 보기</summary><pre><button class="copy">복사</button><code>// 실습 O5. 조도 센서 값을 스마트폰으로 보내면서 명령도 받기 (사물인터넷과 자동화 10일차 2교시 실습 3)
 // 회로: O2의 조도 센서 회로 그대로(5V → 10kΩ → A0 → 조도 센서 → GND, 어두울수록 큰 값).
+// 불빛: O2의 3색 LED 모듈 그대로(R → D9, G → D10, B → D11). 리모컨 1 = 모두 켜기, 0 = 끄기
+// 리모컨: https://riverstone913.github.io/pc-workshop/remote.html
 // delay 대신 millis로 &quot;1초 지났나?&quot;만 확인해요
 #include &lt;SoftwareSerial.h&gt;
 
 SoftwareSerial BTSerial(4, 5);
 const int CDS = A0;
-const int LED = 13;
+const int R = 9;
+const int G = 10;
+const int B = 11;
 unsigned long lastSend = 0;        // 마지막으로 보낸 시각
 
 void setup() {
   Serial.begin(9600);
   BTSerial.begin(9600);
-  pinMode(LED, OUTPUT);
+  pinMode(R, OUTPUT);
+  pinMode(G, OUTPUT);
+  pinMode(B, OUTPUT);
 }
 
 void loop() {
   // 1) 스마트폰에서 온 명령
   if (BTSerial.available()) {
     char data = BTSerial.read();
-    if (data == &#x27;1&#x27;) digitalWrite(LED, HIGH);
-    if (data == &#x27;0&#x27;) digitalWrite(LED, LOW);
+    int level = LOW;
+    if (data == &#x27;1&#x27;) level = HIGH;        // 1이면 켜기
+    if (data == &#x27;1&#x27; || data == &#x27;0&#x27;) {     // 1이나 0일 때만 바꿔요
+      digitalWrite(R, level);
+      digitalWrite(G, level);
+      digitalWrite(B, level);
+    }
   }
 
   // 2) 1초마다 센서 값 보내기
@@ -528,7 +576,37 @@ while True:
         except ValueError:
             print(&#x27;숫자가 아님:&#x27;, data)       # 오류가 나도 멈추지 않는다
     sleep(0.01)
-</code></pre></details></details><details><summary>E5_BLE_손끝좌표_시연.py</summary><pre><button class="copy">복사</button><code># 시연 E5. 손끝 좌표 &#x27;POS,가로,세로&#x27; 받기 (인공지능과 피지컬 컴퓨팅 Ⅲ-1-③ 2차시, LCD 없이 LED 링만)
+</code></pre></details></details><details><summary>E5_BLE_손끝좌표_시연.py</summary><h3>빈칸판</h3><pre><button class="copy">복사</button><code># 시연 E5. 손끝 좌표 &#x27;POS,가로,세로&#x27; 받기 (인공지능과 피지컬 컴퓨팅 Ⅲ-1-③ 2차시, LCD 없이 LED 링만)
+# 가로 위치 → 켤 개수, 세로 위치 → 밝기(위로 갈수록 밝게)
+import ESP32BLE
+from machine import Pin
+from neopixel import NeoPixel
+from time import sleep
+
+NUM = 12
+np = NeoPixel(Pin(14), NUM)
+ble = ESP32BLE.init(&quot;ES07&quot;)           # ← 내 번호로 고쳐요
+
+def show_count(n, color):
+    for i in range(NUM):
+        np[i] = color if i &lt; n else (0, 0, 0)
+    np.write()
+
+while True:
+    data = ble.read()
+    if data:
+        try:
+            parts = data._____(&#x27;,&#x27;)                      # &#x27;POS,62,40&#x27; → [&#x27;POS&#x27;, &#x27;62&#x27;, &#x27;40&#x27;]
+            if len(parts) == ___ and parts[0] == &#x27;POS&#x27;:    # 약속한 형식일 때만
+                px = int(parts[1])
+                py = int(parts[2])
+                n = px * NUM // 100
+                v = (100 - py) * 60 // 100
+                show_count(n, (0, v, v))
+        except Exception as e:
+            print(&#x27;처리 못 함:&#x27;, data, e)
+    sleep(0.01)
+</code></pre><details><summary>완성판 보기</summary><pre><button class="copy">복사</button><code># 시연 E5. 손끝 좌표 &#x27;POS,가로,세로&#x27; 받기 (인공지능과 피지컬 컴퓨팅 Ⅲ-1-③ 2차시, LCD 없이 LED 링만)
 # 가로 위치 → 켤 개수, 세로 위치 → 밝기(위로 갈수록 밝게)
 import ESP32BLE
 from machine import Pin
@@ -558,7 +636,7 @@ while True:
         except Exception as e:
             print(&#x27;처리 못 함:&#x27;, data, e)
     sleep(0.01)
-</code></pre></details><details><summary>ESP32BLE.py</summary><pre><button class="copy">복사</button><code># ESP32BLE.py — 특강용 BLE 라이브러리 (보드에 같은 이름으로 저장)
+</code></pre></details></details><details><summary>ESP32BLE.py</summary><pre><button class="copy">복사</button><code># ESP32BLE.py — 특강용 BLE 라이브러리 (보드에 같은 이름으로 저장)
 # 노르딕 UART 방식(6E400001…)이라 사물인터넷 수업의 &quot;웹 리모컨&quot;, nRF Toolbox, 노트북(bleak), 특강 웹 페이지가 모두 그대로 연결돼요.
 #   ble = ESP32BLE.init(&quot;ES07&quot;)   # 이 이름으로 자기를 알린다
 #   data = ble.read()             # 받은 글자(한 번 보낸 덩어리). 없으면 None

@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>회로도 · 오렌지보드·ESP32 피지컬 컴퓨팅 특강</title>
 <link rel="stylesheet" href="style.css"></head>
-<body><header class="top"><div class="in"><b>피지컬 컴퓨팅 특강</b><a href="index.html" class="">처음</a><a href="circuits.html" class="on">회로도</a><a href="code.html" class="">코드</a><a href="hand.html" class="">손 인식 → 블루투스</a><a href="setup.html" class="">준비와 설치</a></div></header>
+<body><header class="top"><div class="in"><b>피지컬 컴퓨팅 특강</b><a href="index.html" class="">처음</a><a href="circuits.html" class="on">회로도</a><a href="code.html" class="">코드</a><a href="remote.html" class="">웹 리모컨</a><a href="hand.html" class="">손 인식 → 블루투스</a><a href="setup.html" class="">준비와 설치</a></div></header>
 <main><h1>회로도와 핀 연결표</h1>
 <p class="lead">실습마다 보드의 어느 핀에 무엇을 꽂는지 그림과 표로 정리했어요. 브레드보드의 번호는 그림의 세로줄 번호예요.</p>
 <div class="note"><b>브레드보드 읽는 법</b>: 같은 번호의 세로줄(a~e)은 안에서 이어져 있어요. 가운데 홈 아래(f~j)는 따로예요. 맨 위의 <b style="color:#D7263D">+ 줄</b>과 <b style="color:#2B74A8">− 줄</b>은 가로로 길게 이어져 있어요.</div>
@@ -14,22 +14,22 @@
 <p class="lead" style="font-size:.95rem">수업 사례: 사물인터넷과 자동화 5일차 2교시</p>
 <figure><img src="img/O2.svg" alt="O2 가로등 (사물인터넷 방식) 회로도" loading="lazy"><figcaption>그림의 선 색은 설명을 위한 것이에요. 실제 점퍼선 색은 달라도 돼요.</figcaption></figure>
 <table><tr><th style="width:110px">보드 핀</th><th>이어지는 곳</th><th>브레드보드 자리·참고</th></tr><tr><td class="pin">5V</td><td>브레드보드 + 줄</td><td>+ 줄 → 10kΩ 저항 → 2번 줄</td></tr><tr><td class="pin">A0</td><td>10kΩ과 조도 센서가 만나는 줄(2번 줄)</td><td>이 줄의 전압을 읽어요</td></tr><tr><td class="pin">GND</td><td>브레드보드 − 줄</td><td>조도 센서의 다른 다리(5번 줄) → − 줄</td></tr><tr><td class="pin">D9</td><td>3색 LED 모듈 R</td><td>12번 줄</td></tr><tr><td class="pin">D10</td><td>3색 LED 모듈 G</td><td>13번 줄</td></tr><tr><td class="pin">D11</td><td>3색 LED 모듈 B</td><td>14번 줄</td></tr><tr><td class="pin">GND</td><td>3색 LED 모듈 −</td><td>15번 줄 → − 줄</td></tr></table>
-<div class="note b">5V → 10kΩ → A0 → 조도 센서 → GND로 이으면 <b>어두울수록 값이 커요</b>. 그래서 코드는 <code>value &gt; THRESHOLD</code>일 때 켜요. 10kΩ은 갈색·검정·주황 띠예요. 3색 LED 모듈이 없으면 O1의 LED 세 개(9·10·11번)를 그대로 써도 코드가 같아요.</div><h2 id="O3">O3 BLE 모듈에 이름 붙이기</h2>
+<div class="note b">5V → 10kΩ → A0 → 조도 센서 → GND로 이으면 <b>어두울수록 값이 커요</b>. 그래서 코드는 <code>value &gt; THRESHOLD</code>일 때 켜요. 10kΩ은 갈색·검정·주황 띠예요. 3색 LED 모듈이 없으면 O1의 LED 세 개(9·10·11번)를 그대로 써도 코드가 같아요. <b>3색 LED 모듈은 제품마다 핀 순서가 달라요.</b> 대부분 R·G·B·− 순이지만 B·R·G·− 순도 있으니, 모듈에 적힌 글자를 보고 R → D9, G → D10, B → D11에 맞춰 꽂아요(표의 줄 번호는 R·G·B·− 순 모듈 기준).</div><h2 id="O3">O3 BLE 모듈에 이름 붙이기</h2>
 <p class="lead" style="font-size:.95rem">수업 사례: 사물인터넷과 자동화 10일차 2교시</p>
 <figure><img src="img/O3.svg" alt="O3 BLE 모듈에 이름 붙이기 회로도" loading="lazy"><figcaption>그림의 선 색은 설명을 위한 것이에요. 실제 점퍼선 색은 달라도 돼요.</figcaption></figure>
 <table><tr><th style="width:110px">보드 핀</th><th>이어지는 곳</th><th>브레드보드 자리·참고</th></tr><tr><td class="pin">4·5번</td><td>비워 두기</td><td>보드 안에서 BLE 모듈과 이어져 있어요(BTSerial)</td></tr><tr><td class="pin">BLE 스위치</td><td>ON</td><td>켜 두는 동안 4·5번은 BLE 모듈이 써요</td></tr><tr><td class="pin">USB</td><td>PC</td><td>시리얼 모니터 9600, line ending 없음</td></tr></table>
-<div class="note b">AT+NAMEOR07(내 번호) → AT+RESET → AT?NAME 차례로 보내요. 스마트폰과 연결된 동안에는 AT가 통하지 않아요.</div><h2 id="O4">O4 웹 리모컨으로 LED와 부저</h2>
+<div class="note b">AT+NAMEOR07(내 번호) → AT+RESET → AT?NAME 차례로 보내요. 스마트폰과 연결된 동안에는 AT가 통하지 않아요.</div><h2 id="O4">O4 웹 리모컨으로 3색 LED 켜기 (O2 회로 그대로)</h2>
 <p class="lead" style="font-size:.95rem">수업 사례: 사물인터넷과 자동화 10일차 2·3교시</p>
-<figure><img src="img/O4.svg" alt="O4 웹 리모컨으로 LED와 부저 회로도" loading="lazy"><figcaption>그림의 선 색은 설명을 위한 것이에요. 실제 점퍼선 색은 달라도 돼요.</figcaption></figure>
-<table><tr><th style="width:110px">보드 핀</th><th>이어지는 곳</th><th>브레드보드 자리·참고</th></tr><tr><td class="pin">D8</td><td>피에조 부저 +(긴 다리)</td><td>6번 줄</td></tr><tr><td class="pin">GND</td><td>피에조 부저 −</td><td>8번 줄 → − 줄</td></tr><tr><td class="pin">13</td><td>보드의 L LED</td><td>연결할 것 없음</td></tr><tr><td class="pin">4·5번</td><td>비워 두기</td><td>BLE 스위치 ON</td></tr></table>
-<div class="note b"><a href="https://riverstone913.github.io/iot-site/remote/">웹 리모컨</a>에서 이름 칸에 OR07을 적고 연결해요. 켜기=1, 끄기=0, 소리=P.</div><h2 id="O5">O5 센서 값을 스마트폰으로</h2>
+<figure><img src="img/O4.svg" alt="O4 웹 리모컨으로 3색 LED 켜기 (O2 회로 그대로) 회로도" loading="lazy"><figcaption>그림의 선 색은 설명을 위한 것이에요. 실제 점퍼선 색은 달라도 돼요.</figcaption></figure>
+<table><tr><th style="width:110px">보드 핀</th><th>이어지는 곳</th><th>브레드보드 자리·참고</th></tr><tr><td class="pin">D9</td><td>3색 LED 모듈 R</td><td>O2와 같음</td></tr><tr><td class="pin">D10</td><td>3색 LED 모듈 G</td><td>O2와 같음</td></tr><tr><td class="pin">D11</td><td>3색 LED 모듈 B</td><td>O2와 같음</td></tr><tr><td class="pin">GND</td><td>3색 LED 모듈 −</td><td>− 줄</td></tr><tr><td class="pin">4·5번</td><td>비워 두기</td><td>BLE 스위치 ON</td></tr></table>
+<div class="note b">O2 회로를 그대로 두고 코드만 바꿔 올려요. 조도 센서는 그대로 둬도 돼요. <a href="remote.html">웹 리모컨</a>에서 이름 칸에 OR07을 적고 연결해요. 켜기=1(세 색 모두), 끄기=0, 빨강=R, 초록=G, 파랑=B.</div><h2 id="O5">O5 센서 값을 스마트폰으로</h2>
 <p class="lead" style="font-size:.95rem">수업 사례: 사물인터넷과 자동화 10일차 2교시 실습 3</p>
 <figure><img src="img/O5.svg" alt="O5 센서 값을 스마트폰으로 회로도" loading="lazy"><figcaption>그림의 선 색은 설명을 위한 것이에요. 실제 점퍼선 색은 달라도 돼요.</figcaption></figure>
-<table><tr><th style="width:110px">보드 핀</th><th>이어지는 곳</th><th>브레드보드 자리·참고</th></tr><tr><td class="pin">5V</td><td>+ 줄 → 10kΩ</td><td>O2와 같은 회로</td></tr><tr><td class="pin">A0</td><td>10kΩ과 조도 센서가 만나는 줄</td><td>어두울수록 큰 값</td></tr><tr><td class="pin">GND</td><td>− 줄 ← 조도 센서</td><td></td></tr><tr><td class="pin">13</td><td>보드의 L LED</td><td>리모컨 1·0으로 켜고 끄기</td></tr><tr><td class="pin">4·5번</td><td>비워 두기</td><td>BLE 스위치 ON</td></tr></table>
-<div class="note b">3색 LED 모듈은 빼도 되고 그대로 둬도 돼요. 1초마다 light=값이 리모컨에 올라와요.</div><h2 id="O6">O6 블루투스 주차 차단기 (도전)</h2>
+<table><tr><th style="width:110px">보드 핀</th><th>이어지는 곳</th><th>브레드보드 자리·참고</th></tr><tr><td class="pin">5V</td><td>+ 줄 → 10kΩ</td><td>O2와 같은 회로</td></tr><tr><td class="pin">A0</td><td>10kΩ과 조도 센서가 만나는 줄</td><td>어두울수록 큰 값</td></tr><tr><td class="pin">GND</td><td>− 줄 ← 조도 센서</td><td></td></tr><tr><td class="pin">D9·D10·D11</td><td>3색 LED 모듈 R·G·B</td><td>O2와 같음, 리모컨 1·0으로 켜고 끄기</td></tr><tr><td class="pin">4·5번</td><td>비워 두기</td><td>BLE 스위치 ON</td></tr></table>
+<div class="note b">O2 회로 그대로예요. 1초마다 light=값이 <a href="remote.html">웹 리모컨</a> 아래 창에 올라와요. 어두울수록 값이 커요.</div><h2 id="O6">O6 블루투스 주차 차단기 (도전)</h2>
 <p class="lead" style="font-size:.95rem">수업 사례: 소프트웨어와 생활 차단기 + 사물인터넷 11일차</p>
 <figure><img src="img/O6.svg" alt="O6 블루투스 주차 차단기 (도전) 회로도" loading="lazy"><figcaption>그림의 선 색은 설명을 위한 것이에요. 실제 점퍼선 색은 달라도 돼요.</figcaption></figure>
-<table><tr><th style="width:110px">보드 핀</th><th>이어지는 곳</th><th>브레드보드 자리·참고</th></tr><tr><td class="pin">D6</td><td>서보 주황(신호)</td><td>보드 핀에 바로</td></tr><tr><td class="pin">5V</td><td>+ 줄 ← 서보 빨강</td><td></td></tr><tr><td class="pin">GND</td><td>− 줄 ← 서보 갈색</td><td></td></tr><tr><td class="pin">D9</td><td>빨강 LED (O1 그대로)</td><td></td></tr><tr><td class="pin">D10</td><td>초록 LED (O1 그대로)</td><td></td></tr><tr><td class="pin">4·5번</td><td>비워 두기</td><td>BLE 스위치 ON</td></tr></table>
+<table><tr><th style="width:110px">보드 핀</th><th>이어지는 곳</th><th>브레드보드 자리·참고</th></tr><tr><td class="pin">D6</td><td>서보 주황(신호)</td><td>보드 핀에 바로</td></tr><tr><td class="pin">5V</td><td>+ 줄 ← 서보 빨강</td><td></td></tr><tr><td class="pin">GND</td><td>− 줄 ← 서보 갈색</td><td></td></tr><tr><td class="pin">D9</td><td>빨강 LED (O1 그대로) 또는 3색 LED 모듈 R</td><td>O2 회로를 두었다면 모듈 그대로</td></tr><tr><td class="pin">D10</td><td>초록 LED (O1 그대로) 또는 3색 LED 모듈 G</td><td></td></tr><tr><td class="pin">4·5번</td><td>비워 두기</td><td>BLE 스위치 ON</td></tr></table>
 <div class="note b">리모컨 버튼 O = 열기, C = 닫기. 서보 선 색은 제품에 따라 갈색 대신 검정, 주황 대신 노랑일 수 있어요.</div><h2 id="E2">E2~E5 ESP32와 LED 링</h2>
 <p class="lead" style="font-size:.95rem">수업 사례: 인공지능과 피지컬 컴퓨팅 Ⅱ-1-⑤</p>
 <figure><img src="img/E2.svg" alt="E2~E5 ESP32와 LED 링 회로도" loading="lazy"><figcaption>그림의 선 색은 설명을 위한 것이에요. 실제 점퍼선 색은 달라도 돼요.</figcaption></figure>
